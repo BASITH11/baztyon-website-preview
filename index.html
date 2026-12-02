@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Baztyon Safe Lockers</title>
+<meta name="description" content="Baztyon safe lockers — Lifestyle, Standard, Premium and Defender series, strong room doors and digital lockers. A legacy of security since 1942.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   REGISTERED PROPERTIES (animatable)
+   ========================================================= */
+@property --c      { syntax:'<color>';  inherits:true; initial-value:#2b2b2f; }
+@property --open   { syntax:'<angle>';  inherits:true; initial-value:0deg; }
+@property --handle { syntax:'<angle>';  inherits:true; initial-value:0deg; }
+@property --bolt   { syntax:'<length>'; inherits:true; initial-value:0px; }
+@property --glow   { syntax:'<number>'; inherits:true; initial-value:0; }
+@property --ry     { syntax:'<angle>';  inherits:true; initial-value:-24deg; }
+@property --rx     { syntax:'<angle>';  inherits:true; initial-value:-9deg; }
+
+:root{
+  --bg:#fbf8f3; --bg2:#f5efe6; --ink:#18181b; --ink2:#5f5a53; --ink3:#8c857b; --line:#e6dccb;
+  --gold:#9a7233; --gold2:#c49a55; --link:#9a7233;
+  --font:"Poppins",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --felt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.7'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:0;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.wide{max-width:1280px;margin:0 auto;padding:0 22px}
+.g1{background:var(--bg)}
+.g2{background:var(--bg2)}
+.studio{background:radial-gradient(ellipse 70% 55% at 50% 42%,#fffdf9 0%,#f8f3eb 55%,#ece3d5 100%)}
+.center{text-align:center}
+.sec{padding:150px 0}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin-bottom:16px;color:var(--gold)}
+.display{font-size:clamp(48px,9vw,110px);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.h1{font-size:clamp(36px,5.6vw,70px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.lead{font-size:clamp(17px,1.8vw,21px);line-height:1.6;font-weight:400;color:var(--ink2);letter-spacing:-.01em}
+.lead b{font-weight:600;color:var(--ink)}
+.gold{background:linear-gradient(110deg,#c99a4b 0%,#8a6328 45%,#b4843d 75%,#7a5520 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shine{background:linear-gradient(110deg,#7a5520 0%,#d6ab62 20%,#9c7231 40%,#7a5520 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.more{display:inline-flex;gap:30px;flex-wrap:wrap;justify-content:center;font-size:19px;margin-top:26px}
+.more a{color:var(--link)}
+.more a:hover{text-decoration:underline}
+.more a::after{content:"\00a0›"}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:980px;padding:12px 22px;font-size:17px;background:var(--ink);color:#fff;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{background:var(--gold2);color:#18181b}
+.btn:active{transform:scale(.97)}
+.btn.sm{font-size:12px;padding:5px 13px}
+.btn.gold-b{background:linear-gradient(135deg,#d9b273,#9c7231);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* ---------- nav ---------- */
+.gnav{position:fixed;top:0;left:0;right:0;z-index:100;height:44px;background:rgba(24,24,27,.95);border-bottom:2px solid var(--gold2);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.gnav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.gnav ul{display:flex;gap:34px;list-style:none}
+.gnav ul a{font-size:12px;color:#e9e3d9;opacity:.8;transition:opacity .2s}
+.gnav ul a:hover{opacity:1}
+.brandmark{display:flex;align-items:center;gap:8px;color:var(--gold2)}
+.brandmark svg{width:17px;height:19px}
+.brandmark span{font-size:12px;letter-spacing:.34em;font-weight:700}
+.burger{display:none;background:none;border:0;width:30px;height:30px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:7px;right:7px;height:1.4px;background:#e9e3d9;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:18px}
+.gnav.open .burger i:nth-child(1){top:15px;transform:rotate(45deg)}
+.gnav.open .burger i:nth-child(2){top:15px;transform:rotate(-45deg)}
+.lnav{position:sticky;top:44px;z-index:90;height:52px;background:rgba(251,248,243,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.lnav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.lnav .t{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.lnav nav{display:flex;align-items:center;gap:24px}
+.lnav nav a.l{font-size:12px;opacity:.75}
+.lnav nav a.l:hover{opacity:1;color:var(--link)}
+.spacer{height:44px}
+
+/* =========================================================
+   REALISTIC 3D SAFE
+   ========================================================= */
+.safe{
+  --w:260px;--h:340px;--d:240px;--t:18px;--dt:18px;--sheen:.10;
+  --c-hi:color-mix(in oklab,var(--c),white 16%);
+  --c-lo:color-mix(in oklab,var(--c),black 26%);
+  --c-xlo:color-mix(in oklab,var(--c),black 48%);
+  --felt-c:#4a4540;
+  position:relative;width:var(--w);height:var(--h);perspective:2200px;font-size:calc(var(--w) / 24);
+  transition:--c .9s ease,--open 1.6s cubic-bezier(.6,0,.2,1),--glow 1.6s ease,--bolt .7s var(--ease),--handle 1s var(--ease);
+}
+.safe.scrub{transition:--c .9s ease}
+.safe::before{content:"";position:absolute;z-index:-1;left:-28%;right:-28%;bottom:calc(var(--h) * -.13);height:calc(var(--h) * .26);background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(10px)}
+.safe::after{content:"";position:absolute;z-index:-1;left:2%;right:2%;bottom:calc(var(--h) * -.045 - 4px);height:calc(var(--h) * .07);background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);filter:blur(3px)}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.rig .f,.rig .frm{position:absolute;left:50%;top:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* outer shell */
+.frm{width:var(--w);height:var(--h);transform:translate(-50%,-50%) translateZ(calc(var(--d) / 2))}
+.frm i{position:absolute;background-blend-mode:overlay,normal}
+.frm .ft{left:var(--t);right:var(--t);top:0;height:var(--t);background:var(--noise),linear-gradient(#ffffff40 0,var(--c-hi) 6%,var(--c) 100%);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+.frm .fb{left:var(--t);right:var(--t);bottom:0;height:var(--t);background:var(--noise),linear-gradient(var(--c),var(--c-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.frm .fl{left:0;top:0;bottom:0;width:var(--t);background:var(--noise),linear-gradient(90deg,#ffffff38 0,var(--c-hi) 8%,var(--c) 100%);box-shadow:inset -1px 0 0 rgba(0,0,0,.35)}
+.frm .fr{right:0;top:0;bottom:0;width:var(--t);background:var(--noise),linear-gradient(90deg,var(--c),var(--c-lo));box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.f.bk{width:var(--w);height:var(--h);transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--d) / 2));background:var(--c-lo)}
+.f.rt{width:var(--d);height:var(--h);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--w) / 2));background:var(--noise),linear-gradient(90deg,color-mix(in oklab,var(--c),white 22%) 0,var(--c-lo) 2.5%,var(--c-xlo) 100%)}
+.f.lt{width:var(--d);height:var(--h);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--w) / 2));background:var(--noise),linear-gradient(90deg,var(--c-lo) 0,var(--c) 97%,color-mix(in oklab,var(--c),white 30%) 100%)}
+.f.tp{width:var(--w);height:var(--d);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h) / 2));background:var(--noise),linear-gradient(var(--c),var(--c-hi) 96%,color-mix(in oklab,var(--c),white 40%) 100%)}
+.f.bt{width:var(--w);height:var(--d);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--h) / 2));background:var(--c-xlo)}
+.f.rt,.f.lt,.f.tp{background-blend-mode:overlay,normal}
+/* felt interior */
+.f.ib{width:calc(var(--w) - 2 * var(--t));height:calc(var(--h) - 2 * var(--t));transform:translate(-50%,-50%) translateZ(calc(var(--t) - var(--d) / 2));background:var(--felt),radial-gradient(ellipse at 50% 0%,rgba(255,236,200,calc(.55 * var(--glow))),transparent 65%),var(--felt-c);background-blend-mode:overlay,normal,normal}
+.f.il,.f.ir{width:var(--d);height:calc(var(--h) - 2 * var(--t));background:var(--felt),linear-gradient(rgba(255,236,200,calc(.28 * var(--glow))),transparent 55%),color-mix(in oklab,var(--felt-c),black 18%);background-blend-mode:overlay,normal,normal}
+.f.il{transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--t) - var(--w) / 2))}
+.f.ir{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--t) - var(--w) / 2))}
+.f.it{width:calc(var(--w) - 2 * var(--t));height:var(--d);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--t) - var(--h) / 2));background:linear-gradient(90deg,transparent 30%,rgba(255,246,225,calc(.95 * var(--glow))) 40% 60%,transparent 70%) 0 50%/100% 6px no-repeat,color-mix(in oklab,var(--felt-c),black 30%)}
+.f.ibt{width:calc(var(--w) - 2 * var(--t));height:var(--d);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--t) - var(--h) / 2));background:var(--felt),var(--felt-c);background-blend-mode:overlay,normal}
+.f.sh{width:calc(var(--w) - 2 * var(--t));height:calc(var(--d) - 2 * var(--t) - var(--dt));background:var(--felt),linear-gradient(color-mix(in oklab,var(--felt-c),black 20%),var(--felt-c));background-blend-mode:overlay,normal;box-shadow:inset 0 -3px 0 color-mix(in oklab,var(--c),black 10%)}
+.f.sh.s1{transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h) * .14)) translateY(calc(var(--dt) / -2))}
+.f.sh.s2{transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--h) * -.12)) translateY(calc(var(--dt) / -2))}
+/* hardware */
+.hg{position:absolute;left:50%;top:50%;width:.95em;height:4.8em;margin:-2.4em 0 0 -.475em;border-radius:.48em;background:linear-gradient(90deg,#2a2a2e,#f4f4f6 38%,#9a9aa1 62%,#3a3a3f);box-shadow:0 0 0 .5px rgba(0,0,0,.4);transform:translate3d(calc(var(--w) / 2 - var(--t) * .15),var(--y),calc(var(--d) / 2 + .4em))}
+.ftp{position:absolute;left:50%;top:50%;width:2.6em;height:1.2em;margin:-.6em 0 0 -1.3em;border-radius:0 0 .6em .6em;background:linear-gradient(90deg,#111,#3a3a3e 40%,#0c0c0d);transform:translate3d(var(--x),calc(var(--h) / 2 + .6em),var(--z))}
+/* door */
+.door{position:absolute;left:50%;top:50%;width:calc(var(--w) - 2 * var(--t));height:calc(var(--h) - 2 * var(--t));transform:translate(-50%,-50%) translateZ(calc(var(--d) / 2));transform-style:preserve-3d}
+.pv{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:100% 50%;transform:rotateY(var(--open))}
+.dfront{position:absolute;inset:0;transform:translateZ(.5px);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--noise),linear-gradient(112deg,transparent 30%,rgba(255,255,255,var(--sheen)) 46%,transparent 62%),linear-gradient(158deg,var(--c-hi),var(--c) 36%,var(--c-lo));
+  background-blend-mode:overlay,normal,normal;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 2.5em rgba(0,0,0,.18)}
+.dback{position:absolute;inset:0;transform:translateZ(calc(var(--dt) * -1)) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--noise),linear-gradient(200deg,var(--c),var(--c-lo));background-blend-mode:overlay,normal}
+.dback::before{content:"";position:absolute;inset:1.6em;border-radius:.35em;background:linear-gradient(160deg,var(--c-lo),var(--c-xlo));box-shadow:inset 1px 1px 0 rgba(255,255,255,.1),inset -1px -1px 0 rgba(0,0,0,.35)}
+.dback::after{content:"";position:absolute;left:2.4em;top:2.4em;right:2.4em;bottom:2.4em;background:radial-gradient(circle,#d6d6da .18em,#4a4a4f .22em,transparent .28em) 0 0/.6em .6em no-repeat,radial-gradient(circle,#d6d6da .18em,#4a4a4f .22em,transparent .28em) 100% 0/.6em .6em no-repeat,radial-gradient(circle,#d6d6da .18em,#4a4a4f .22em,transparent .28em) 0 100%/.6em .6em no-repeat,radial-gradient(circle,#d6d6da .18em,#4a4a4f .22em,transparent .28em) 100% 100%/.6em .6em no-repeat}
+.de{position:absolute;top:0;width:var(--dt);height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,var(--c-hi),var(--c-lo))}
+.de.a{left:0}.de.b{left:100%}
+.dte{position:absolute;left:0;top:0;width:100%;height:var(--dt);transform-origin:50% 0;transform:rotateX(-90deg);background:var(--c-hi)}
+.bolts{position:absolute;left:0;top:0;bottom:0;width:0;transform-style:preserve-3d;transform:translateZ(calc(var(--dt) * -.5))}
+.bolt{position:absolute;left:calc(var(--bolt) * -1);width:3.8em;height:1.15em;margin-top:-.575em;transform-style:preserve-3d}
+.bolt i{position:absolute;inset:0;border-radius:.58em}
+.bolt i:nth-child(1){transform:translateZ(.58em);background:linear-gradient(#ffffff,#d3d3d8 30%,#7a7a80 75%,#bdbdc2)}
+.bolt i:nth-child(2){transform:rotateX(90deg) translateZ(.58em);background:linear-gradient(90deg,#fff,#c6c6cc)}
+.panel{position:absolute;inset:1.3em;border-radius:.3em;box-shadow:inset 1px 1px 0 rgba(0,0,0,.35),inset -1px -1px 0 rgba(255,255,255,.14),1px 1px 0 rgba(255,255,255,.1),-1px -1px 0 rgba(0,0,0,.25)}
+.brand{position:absolute;top:2.6em;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.35em;color:#cfa45f}
+.brand svg{width:1.7em;height:1.9em;filter:drop-shadow(0 .06em 0 rgba(0,0,0,.45)) drop-shadow(0 -.04em 0 rgba(255,255,255,.25))}
+.brand span{font-size:.62em;letter-spacing:.42em;font-weight:700;padding-left:.42em;text-shadow:0 .1em 0 rgba(0,0,0,.4)}
+.wheel{position:absolute;left:50%;top:54%;width:9.2em;height:9.2em;margin:-4.6em 0 0 -4.6em;transform:rotate(var(--handle));filter:drop-shadow(.3em .5em .35em rgba(0,0,0,.45))}
+.esc{position:absolute;left:50%;top:78%;width:2.2em;height:2.2em;margin-left:-1.1em;border-radius:50%;background:radial-gradient(circle at 50% 50%,#000 0 .22em,transparent .24em),linear-gradient(#000,#000) 50% 62%/.16em .5em no-repeat,radial-gradient(circle at 35% 30%,#ffffff,#a9a9b0 55%,#4b4b50);box-shadow:0 .15em .3em rgba(0,0,0,.45)}
+.knob{position:absolute;left:64%;top:50%;width:3.8em;height:3.8em;margin:-1.9em 0 0 -1.9em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#b9b9c0 45%,#55555b 90%);box-shadow:0 .35em .5em rgba(0,0,0,.45),inset 0 0 0 .2em rgba(0,0,0,.18);transform:rotate(var(--handle))}
+.knob::after{content:"";position:absolute;left:50%;top:.35em;width:.8em;height:3.1em;margin-left:-.4em;border-radius:.4em;background:linear-gradient(90deg,#8e8e95,#fdfdfd 45%,#a2a2a8)}
+.slot{position:absolute;left:33%;top:50%;width:1em;height:3.6em;margin:-1.8em 0 0 -.5em;border-radius:.5em;background:linear-gradient(#000,#222);box-shadow:0 0 0 .22em #9a9aa0,0 0 0 .3em rgba(0,0,0,.4)}
+/* keypad door panel */
+.kpanel{position:absolute;left:52%;top:50%;width:16em;height:7.4em;margin:-3.7em 0 0 -8em;border-radius:3.7em;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(170deg,#f6f6f8,#b9babf 55%,#e2e2e6);box-shadow:0 .25em .5em rgba(0,0,0,.5),inset 0 0 0 .12em rgba(0,0,0,.2)}
+.kpanel .kk{position:absolute;left:.9em;top:50%;width:5.4em;height:5.4em;margin-top:-2.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b8b8be 50%,#5b5b61);box-shadow:0 .2em .4em rgba(0,0,0,.4);transform:rotate(var(--handle))}
+.kpanel .kk::after{content:"";position:absolute;left:50%;top:.5em;width:1em;height:4.4em;margin-left:-.5em;border-radius:.5em;background:linear-gradient(90deg,#707077,#fff 45%,#8d8d93);box-shadow:0 .1em .2em rgba(0,0,0,.4)}
+.klcd{position:absolute;left:7em;top:1em;width:7.6em;height:2em;border-radius:.3em;background:linear-gradient(#0d1a13,#0a120d);color:#7cf0b4;font:600 1em/2em ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.15em;box-shadow:inset 0 .1em .3em #000;overflow:hidden;white-space:nowrap}
+.klcd b{font-size:.8em;font-weight:600;text-shadow:0 0 .4em rgba(124,240,180,.7)}
+.klcd.err{color:#ff7b7b}
+.kled{position:absolute;left:15.1em;top:1.65em;width:.55em;height:.55em;border-radius:50%;background:#7a1d1d;transition:all .3s}
+.kled.ok{background:#3ef0a0;box-shadow:0 0 .8em #3ef0a0}
+.kled.err{background:#ff4d4d;box-shadow:0 0 .8em #ff4d4d}
+.kgrid{position:absolute;left:7em;top:3.5em;width:8em;height:3.1em;display:grid;grid-template-columns:repeat(4,1fr);gap:.22em}
+.kgrid i{border-radius:.25em;background:linear-gradient(#fdfdfd,#c4c5ca);box-shadow:0 .08em .1em rgba(0,0,0,.4);transition:background .1s}
+.kgrid i.pr{background:linear-gradient(#c4c5ca,#fdfdfd)}
+/* interior cuboids */
+.cb{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cb .q{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cb .qf{width:var(--cw);height:var(--chh);transform:translate(-50%,-50%) translateZ(calc(var(--cdd) / 2))}
+.cb .qt{width:var(--cw);height:var(--cdd);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--chh) / 2))}
+.cb .ql{width:var(--cdd);height:var(--chh);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--cw) / 2))}
+.cb .qr{width:var(--cdd);height:var(--chh);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--cw) / 2))}
+.cb.gold .qf{background:linear-gradient(#fff0b8,#e2b24c 45%,#a8761e 90%)}
+.cb.gold .qt{background:linear-gradient(#fff6d6,#eccb72)}
+.cb.gold .ql,.cb.gold .qr{background:linear-gradient(#d9a640,#91621a)}
+.cb.doc .qf,.cb.doc .ql,.cb.doc .qr{background:repeating-linear-gradient(#f8f6f0 0 .14em,#d6d0c3 .14em .2em)}
+.cb.doc .qt{background:linear-gradient(#fbf9f4,#efebe2)}
+.cb.fold .qf,.cb.fold .ql,.cb.fold .qr{background:#5e1823}
+.cb.fold .qt{background:linear-gradient(#8b2a37,#6b1d29)}
+.cb.jb .qf,.cb.jb .ql,.cb.jb .qr{background:var(--felt),linear-gradient(#7d1f2b,#4c0f17);background-blend-mode:overlay,normal}
+.cb.jb .qt{background:var(--felt),linear-gradient(#8e2a36,#6b1d29);background-blend-mode:overlay,normal;box-shadow:inset 0 0 0 .12em #cfa45f}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;min-height:100vh;padding-top:110px;text-align:center;overflow:hidden}
+.hero .kick{font-size:13px;letter-spacing:.5em;color:var(--gold);font-weight:600;padding-left:.5em}
+.hero .display{margin-top:16px}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em}
+.line-mask>span{display:inline-block;transform:translateY(110%);transition:transform 1.4s var(--ease)}
+.ready .line-mask>span{transform:none}
+.ready .line-mask:nth-child(2)>span{transition-delay:.12s}
+.hero .sub{position:relative;z-index:2;opacity:0;transform:translateY(20px);transition:all 1.2s var(--ease) .5s}
+.ready .hero .sub{opacity:1;transform:none}
+.hero .ctas{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:28px}
+.hero .ctas a.tx{color:var(--link);font-size:17px}
+.hero .ctas a.tx::after{content:"\00a0›"}
+.hero-stage{position:relative;height:540px;margin-top:10px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-290px 0 0 -300px;opacity:0;transform:scale(.85) rotate(-40deg);transition:opacity 2s ease .4s,transform 2.4s var(--ease) .4s}
+.ready .ring{opacity:.9;transform:none}
+.ring svg{width:100%;height:100%;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-safe{opacity:0;transform:translateY(80px) scale(.92);filter:blur(12px);transition:opacity 1.6s ease .3s,transform 1.8s var(--ease) .3s,filter 1.6s ease .3s}
+.ready .hero-safe{opacity:1;transform:none;filter:none}
+.hero-foot{margin-top:40px;padding-bottom:60px;color:var(--ink3);font-size:14px;opacity:0;transition:opacity 1s ease 1.6s}
+.ready .hero-foot{opacity:1}
+.scroll-cue{width:22px;height:34px;border:1.5px solid #c7c7cc;border-radius:12px;margin:18px auto 0;position:relative}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:var(--gold);border-radius:2px;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* =========================================================
+   PINNED SCENES (shared)
+   ========================================================= */
+.scene{position:relative;height:440vh}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
+.caps{position:relative;height:340px;z-index:3}
+.cap{position:absolute;left:max(22px,calc((100vw - 1040px)/2 + 22px));right:22px;top:0;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s var(--ease);pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap.past{transform:translateY(-40px)}
+.cap .h1{margin-bottom:22px}
+.cap .lead{max-width:440px}
+.scene-stage{display:flex;align-items:center;justify-content:center;height:100%;padding-right:clamp(0px,14vw,240px)}
+.scene-stage .sc{transform:scale(var(--sc,1))}
+.ticks{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.ticks i{width:3px;height:22px;border-radius:3px;background:#e0d4c0;transition:background .4s,height .4s}
+.ticks i.on{background:var(--gold);height:38px}
+.spec-pop{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);display:flex;gap:44px;opacity:0;transition:opacity .8s ease;z-index:3}
+.spec-pop.on{opacity:1}
+.spec-pop div{text-align:center}
+.spec-pop b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em}
+.spec-pop span{font-size:13px;color:var(--ink2)}
+
+/* word reveal */
+.words{font-size:clamp(30px,4.4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.15;max-width:980px}
+.words span{color:#e3d9c8;transition:color .25s}
+.words span.lit{color:var(--ink)}
+.words span.lit.g{color:var(--gold)}
+
+/* =========================================================
+   HIGHLIGHTS — pinned horizontal reel
+   ========================================================= */
+.hl{position:relative}
+.hl-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hl-bigtext{position:absolute;top:50%;left:0;white-space:nowrap;font-size:clamp(140px,22vw,320px);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(156,114,49,.22);transform:translate3d(var(--bx,0px),-50%,0);pointer-events:none;user-select:none}
+.hl-track{position:relative;display:flex;gap:28px;align-items:center;padding-left:max(22px,calc((100vw - 1040px)/2 + 22px));padding-right:12vw;will-change:transform}
+.hl-intro{flex:0 0 min(440px,80vw);padding-right:20px}
+.hl-intro .h1{margin-bottom:22px}
+.hl-intro .arrow{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:15px;color:var(--ink2);font-weight:500}
+.hl-intro .arrow i{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;animation:nudge 2s var(--ease) infinite}
+.hl-intro .arrow svg{width:18px;stroke:#fff;fill:none;stroke-width:2}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.hcard{flex:0 0 400px;height:min(600px,74vh);background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,.04),0 30px 60px rgba(0,0,0,.08);transform:perspective(1200px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .5s var(--ease),box-shadow .5s;cursor:default}
+.hcard:hover{box-shadow:0 2px 6px rgba(0,0,0,.04),0 40px 80px rgba(0,0,0,.14)}
+.hcard .im{position:relative;flex:1 1 auto;overflow:hidden;background:#f3ece1;isolation:isolate}
+.hcard .im::before{content:"";position:absolute;inset:-40px;background:var(--img) center/cover;filter:blur(30px) saturate(1.1);opacity:.55;z-index:-1}
+.hcard .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);padding:var(--pad,0);transform:translateX(var(--px,0px)) scale(1.08);transition:transform .2s linear}
+.hcard .tx2{padding:26px 28px 30px}
+.hcard .num{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.hcard h3{font-size:28px;font-weight:700;letter-spacing:-.03em;margin:6px 0 8px}
+.hcard p{font-size:16px;line-height:1.45;color:var(--ink2)}
+.hcard .chip{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#f5efe4;color:var(--gold)}
+.hl-bar{position:absolute;left:max(22px,calc((100vw - 1040px)/2 + 22px));right:max(22px,calc((100vw - 1040px)/2 + 22px));bottom:7vh;display:flex;align-items:center;gap:20px}
+.hl-bar .rail{flex:1;height:2px;background:#e6dccb;border-radius:2px;overflow:hidden}
+.hl-bar .rail i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9a062,#9c7231);transform-origin:left;transform:scaleX(var(--hp,0))}
+.hl-bar .cnt{font-size:13px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+
+/* =========================================================
+   BENTO
+   ========================================================= */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:30px;padding:36px 32px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;transition:transform .6s var(--ease)}
+.tile:hover{transform:scale(1.015)}
+.tile.s2{grid-column:span 2}
+.tile.warm{background:linear-gradient(140deg,#fbf6ec,#efe2c8)}
+.tile .k{font-size:17px;font-weight:600;color:var(--ink2)}
+.tile .n{font-size:clamp(56px,7vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.tile .n small{font-size:.38em;letter-spacing:-.02em;font-weight:700;margin-left:4px}
+.tile p{font-size:17px;line-height:1.35;color:var(--ink2);font-weight:500;max-width:340px}
+.layers{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.layers i{height:16px;border-radius:5px;background:linear-gradient(90deg,#2a2a2e,#55555b);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)}
+.in .layers i{transform:scaleX(1)}
+.in .layers i:nth-child(2){transition-delay:.15s;background:linear-gradient(90deg,#8a6a33,#c9a062)}
+.in .layers i:nth-child(3){transition-delay:.3s}
+
+/* =========================================================
+   FINISH PICKER
+   ========================================================= */
+.picker{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;margin-top:70px}
+.pick-stage{height:560px;border-radius:34px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffdf9,#efe6d8 85%);border:1px solid var(--line)}
+.pick-stage .tier{position:absolute;top:26px;left:30px;font-size:12px;letter-spacing:.24em;font-weight:600;color:var(--ink3)}
+.sws{display:flex;gap:22px;margin-bottom:14px}
+.sw{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset -5px -6px 10px rgba(0,0,0,.2),inset 4px 4px 8px rgba(255,255,255,.3)}
+.sw::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;transition:border-color .3s}
+.sw.on::after{border-color:var(--link)}
+.sw-name{font-size:14px;color:var(--ink2);height:20px}
+.fade-swap{transition:opacity .35s ease,transform .45s var(--ease)}
+.fade-swap.out{opacity:0;transform:translateY(10px)}
+.p-name{font-size:48px;font-weight:700;letter-spacing:-.035em;margin:18px 0 8px}
+.p-desc{font-size:19px;line-height:1.4;color:var(--ink2);font-weight:500;margin-bottom:30px}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.p-stats div{padding:22px 0 0}
+.p-stats b{display:block;font-size:32px;font-weight:700;letter-spacing:-.03em}
+.p-stats span{font-size:13px;color:var(--ink2)}
+
+/* =========================================================
+   SIZES (3D lineup) + SPECS
+   ========================================================= */
+.lineup{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,2.4vw,34px);margin-top:70px;padding:30px 10px 0;overflow-x:auto;scrollbar-width:none}
+.lineup::-webkit-scrollbar{display:none}
+.lu{display:flex;flex-direction:column;align-items:center;gap:26px;cursor:pointer;background:none;border:0;flex:0 0 auto;padding:0 4px}
+.lu>span{font-size:14px;color:var(--ink3);font-weight:600;transition:color .3s;padding:6px 12px;border-radius:999px}
+.lu:hover>span{color:var(--ink)}
+.lu.on>span{color:#fff;background:var(--ink)}
+.person{width:auto;opacity:.18;flex:0 0 auto;margin-bottom:58px}
+.floorline{height:1px;background:linear-gradient(90deg,transparent,#e0d4c0 20%,#e0d4c0 80%,transparent);margin:-46px 0 70px}
+.specbox{background:#fff;border:1px solid var(--line);border-radius:34px;padding:50px;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.specbox .big{font-size:clamp(64px,8vw,104px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.specbox .ext{color:var(--ink2);margin-top:12px;font-size:17px}
+.wbars{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.wbar label{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin-bottom:6px}
+.wbar label b{color:var(--ink);font-weight:600}
+.wbar .bar{height:8px;border-radius:8px;background:#e6dccb;overflow:hidden}
+.wbar .bar i{display:block;height:100%;border-radius:8px;width:0;transition:width 1.1s var(--ease)}
+table.st{width:100%;border-collapse:collapse;font-size:16px;transition:opacity .3s}
+table.st.out{opacity:0}
+table.st th,table.st td{padding:16px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.st th:first-child,table.st td:first-child{text-align:left;padding-left:0;color:var(--ink2);font-weight:500}
+table.st thead th{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+table.st thead th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+table.st td.na{color:#c9bfae}
+table.st{border-radius:18px;overflow:hidden;border:1px solid var(--line);border-collapse:separate;border-spacing:0}
+table.st thead th{padding:16px 10px;color:#fff;background:#18181b;border-bottom:0}
+table.st thead th:first-child{background:#efe6d6;color:var(--ink2)}
+table.st thead th:nth-child(2){background:#2b2b30}
+table.st thead th:nth-child(3){background:var(--gold2);color:#18181b}
+table.st thead th i{display:none}
+table.st tbody tr:nth-child(even) td{background:#fbf7f0}
+table.st th:first-child,table.st td:first-child{padding-left:16px!important}
+table.st td:first-child{color:var(--ink)!important;font-weight:600!important}
+table.st tbody tr:last-child td{border-bottom:0}
+.fine{font-size:12px;line-height:1.55;color:var(--ink3);margin-top:24px}
+
+/* =========================================================
+   LIFESTYLE
+   ========================================================= */
+.trio{display:flex;align-items:flex-end;justify-content:center;gap:clamp(30px,6vw,90px);margin-top:90px;height:300px}
+.trio .item{display:flex;flex-direction:column;align-items:center;gap:44px}
+.trio .lbl{text-align:center}
+.trio .lbl b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.trio .lbl span{font-size:13px;color:var(--ink2)}
+.trio .item.pop .lbl b{color:var(--gold)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:110px}
+.thumbs figure{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s var(--ease)}
+.thumbs figure:hover img{transform:scale(1.05)}
+.thumbs figcaption{padding:16px 22px;font-size:14px;color:var(--ink2)}
+.ltable{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:0;overflow:hidden;overflow-x:auto}
+.ltable tbody tr:nth-child(even) td{background:#fbf7f0}
+.ltable table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.ltable th,.ltable td{padding:15px 8px;border-bottom:1px solid var(--line);text-align:center}
+.ltable tr:last-child td{border-bottom:0}
+.ltable th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#18181b;font-weight:600;border-bottom:0}
+.ltable th:first-child,.ltable td:first-child{text-align:left;padding-left:24px}
+.ltable td:first-child{font-weight:600}
+
+/* =========================================================
+   STRONG ROOM — realistic 3D vault scene
+   ========================================================= */
+.vscene{position:relative;height:520vh}
+.vpin{position:sticky;top:0;height:100vh;overflow:hidden;background:#ece3d5}
+.vstage{position:absolute;inset:0}
+.vscale{position:absolute;left:50%;top:54%;width:0;height:0;transform:translateX(var(--vx,0px)) scale(var(--vscale,1))}
+.vpersp{position:absolute;left:0;top:0;width:0;height:0;perspective:1700px}
+.vrig{--ow:300px;--oh:525px;--fw:46px;--cd:80px;--dd:34px;--rd:560px;--vopen:0deg;--vb:0;--gate:0deg;--dial:0deg;--rl:0;
+  position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translateZ(var(--push,0px)) rotateX(var(--vrx,-4deg)) rotateY(var(--vry,18deg))}
+.vp{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vwall{background:var(--noise),radial-gradient(ellipse 60% 70% at 50% 45%,#f8f3ea,#e6dccb 80%);background-blend-mode:overlay,normal}
+.vw-t{width:2800px;height:calc((1800px - var(--oh)) / 2);transform:translate(-50%,-50%) translateY(calc(var(--oh) / -2 - (1800px - var(--oh)) / 4))}
+.vw-b{width:2800px;height:calc((1800px - var(--oh)) / 2);transform:translate(-50%,-50%) translateY(calc(var(--oh) / 2 + (1800px - var(--oh)) / 4))}
+.vw-l{width:calc((2800px - var(--ow)) / 2);height:var(--oh);transform:translate(-50%,-50%) translateX(calc(var(--ow) / -2 - (2800px - var(--ow)) / 4))}
+.vw-r{width:calc((2800px - var(--ow)) / 2);height:var(--oh);transform:translate(-50%,-50%) translateX(calc(var(--ow) / 2 + (2800px - var(--ow)) / 4))}
+.vfloor{width:2800px;height:1400px;transform:translate(-50%,-50%) translate3d(0,calc(var(--oh) / 2 + var(--fw)),700px) rotateX(90deg);background:var(--noise),linear-gradient(#cbbfae,#e2d8c8 30%,#d8cdbb);background-blend-mode:overlay,normal}
+.vframe{width:calc(var(--ow) + 2 * var(--fw));height:calc(var(--oh) + 2 * var(--fw));transform:translate(-50%,-50%) translateZ(2px)}
+.vframe i{position:absolute;background-blend-mode:overlay,normal}
+.vframe .t{left:var(--fw);right:var(--fw);top:0;height:var(--fw);background:var(--noise),linear-gradient(#ffffff,#e7e8ea 15%,#cfd0d3);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.vframe .b{left:var(--fw);right:var(--fw);bottom:0;height:var(--fw);background:var(--noise),linear-gradient(#d7d8db,#b9babe);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.vframe .l{left:0;top:0;bottom:0;width:var(--fw);background:var(--noise),linear-gradient(90deg,#fff,#e9eaec 20%,#cbccd0);box-shadow:inset -2px 0 0 rgba(0,0,0,.12)}
+.vframe .r{right:0;top:0;bottom:0;width:var(--fw);background:var(--noise),linear-gradient(90deg,#dadbde,#b7b8bc);box-shadow:inset 2px 0 0 rgba(255,255,255,.6)}
+.vframe::after{content:"";position:absolute;inset:-1px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.12);pointer-events:none}
+.vch{background:var(--noise),linear-gradient(90deg,#a9aaae,#cfd0d3);background-blend-mode:overlay,normal}
+.vc-l{width:var(--cd);height:var(--oh);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--ow) / -2)) translateX(calc(var(--cd) / 2))}
+.vc-r{width:var(--cd);height:var(--oh);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--ow) / -2)) translateX(calc(var(--cd) / -2))}
+.vc-t{width:var(--ow);height:var(--cd);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--oh) / -2)) translateY(calc(var(--cd) / 2));background:linear-gradient(#8f9094,#bfc0c3)}
+.vc-b{width:var(--ow);height:var(--cd);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--oh) / -2)) translateY(calc(var(--cd) / -2));background:linear-gradient(#d4d5d8,#b0b1b5)}
+/* the strong room beyond */
+.vroom{filter:brightness(calc(.45 + .6 * var(--rl)))}
+.lockers{background:
+  radial-gradient(circle,#3b3b40 0 2px,transparent 2.6px) 0 0/58px 46px,
+  linear-gradient(90deg,rgba(0,0,0,.28) 1.5px,transparent 1.5px) 0 0/58px 46px,
+  linear-gradient(rgba(0,0,0,.28) 1.5px,transparent 1.5px) 0 0/58px 46px,
+  linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 2px 0/58px 46px,
+  linear-gradient(#c9cacd,#9c9da2)}
+.vr-l{width:var(--rd);height:var(--oh);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--ow) / -2)) translateX(calc(var(--cd) + var(--rd) / 2))}
+.vr-r{width:var(--rd);height:var(--oh);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--ow) / -2)) translateX(calc((var(--cd) + var(--rd) / 2) * -1))}
+.vr-t{width:var(--ow);height:var(--rd);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--oh) / -2)) translateY(calc(var(--cd) + var(--rd) / 2));background:linear-gradient(90deg,#8f9095,#a7a8ac 40%,#fffbe8 48% 52%,#a7a8ac 60%,#8f9095)}
+.vr-b{width:var(--ow);height:var(--rd);transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--oh) / -2)) translateY(calc((var(--cd) + var(--rd) / 2) * -1));background:var(--noise),linear-gradient(#8d8a85,#b3afa8);background-blend-mode:overlay,normal}
+.vr-back{width:var(--ow);height:var(--oh);transform:translate(-50%,-50%) translateZ(calc((var(--cd) + var(--rd)) * -1))}
+.vr-back::after,.vr-l::after,.vr-r::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,246,220,.55),transparent 60%)}
+/* grill gate */
+.vgate{width:var(--ow);height:var(--oh);transform:translate(-50%,-50%) translateZ(calc(var(--cd) * -.62));transform-style:preserve-3d;backface-visibility:visible}
+.vgpv{position:absolute;inset:0;transform-origin:100% 50%;transform:rotateY(var(--gate));transform-style:preserve-3d}
+.gface{position:absolute;inset:0;border:11px solid #a6a7ab;border-image:linear-gradient(135deg,#f4f4f6,#9fa0a5 50%,#d9dadd) 1;background:repeating-linear-gradient(90deg,transparent 0 22px,#6e6f74 22px 23px,#f7f7f8 23px 26px,#a3a4a8 26px 29px,#5f6065 29px 30px)}
+.gface .strap{position:absolute;left:0;right:0;height:12px;background:linear-gradient(#f4f4f6,#a3a4a8 60%,#6e6f74);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.gface .glock{position:absolute;left:-4px;top:50%;width:40px;height:70px;margin-top:-35px;border-radius:4px;background:var(--noise),linear-gradient(90deg,#d9dadd,#9a9ba0);background-blend-mode:overlay,normal;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.gface .glock::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#000 0 2px,#666 3px,#ddd 5px,#888 6px)}
+/* vault door */
+.vdoor{width:var(--ow);height:var(--oh);transform:translate(-50%,-50%) translateZ(0px);transform-style:preserve-3d}
+.vdpv{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(calc(var(--vopen) * -1));transform-style:preserve-3d}
+.vdf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1px);background:var(--noise),linear-gradient(108deg,transparent 25%,rgba(255,255,255,.55) 42%,transparent 58%),linear-gradient(160deg,#f6f6f7,#e2e3e5 45%,#c9cacd);background-blend-mode:overlay,normal,normal;box-shadow:0 0 0 2px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.7)}
+.vdf .pn{position:absolute;inset:6%;border-radius:2px;box-shadow:inset 1px 1px 0 rgba(0,0,0,.12),inset -1px -1px 0 rgba(255,255,255,.8),1px 1px 0 rgba(255,255,255,.8),-1px -1px 0 rgba(0,0,0,.1)}
+.vdf .plate{position:absolute;left:50%;top:9%;transform:translateX(-50%);padding:8px 16px;border-radius:3px;background:linear-gradient(135deg,#f5dea7,#b58841 55%,#e6c27e);font-size:11px;letter-spacing:.38em;font-weight:800;color:#4a3412;box-shadow:0 2px 4px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.6);white-space:nowrap;padding-left:calc(16px + .38em)}
+.vdial{position:absolute;left:68%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;transform:rotate(var(--dial));background:repeating-conic-gradient(from 0deg,#6d6d73 0 1.5deg,#f1f1f3 1.5deg 9deg),#ddd;box-shadow:0 10px 18px rgba(0,0,0,.28),0 0 0 5px #d4d5d8,0 0 0 6px rgba(0,0,0,.15)}
+.vdial::before{content:"";position:absolute;inset:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c3c3c8 50%,#6b6b71);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.vdial::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:10px;margin-left:-1.5px;background:#b8432c;border-radius:2px}
+.vkh{position:absolute;left:44%;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(circle,#000 0 3px,transparent 3.5px),linear-gradient(#000,#000) 50% 64%/3px 9px no-repeat,radial-gradient(circle at 35% 30%,#ffffff,#b4b4ba 55%,#58585e);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.vdb{position:absolute;inset:0;transform:translateZ(calc(var(--dd) * -1)) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--noise),linear-gradient(200deg,#d2d3d6,#a9aaae);background-blend-mode:overlay,normal}
+.vdb::before{content:"";position:absolute;inset:7%;border-radius:3px;background:linear-gradient(90deg,transparent 0 78%,#8d8e93 78% 84%,transparent 84%),linear-gradient(transparent 0 6%,#8d8e93 6% 9%,transparent 9% 91%,#8d8e93 91% 94%,transparent 94%),linear-gradient(160deg,#c3c4c7,#a0a1a5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.15)}
+.vde{position:absolute;background:linear-gradient(90deg,#c7c8cb,#8f9094)}
+.vde.l{left:0;top:0;width:var(--dd);height:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.vde.r{left:100%;top:0;width:var(--dd);height:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.vde.t{left:0;top:0;width:100%;height:var(--dd);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#e3e4e6,#b0b1b5)}
+.vde.b{left:0;top:100%;width:100%;height:var(--dd);transform-origin:50% 0;transform:rotateX(-90deg);background:#9c9da1}
+.vbolt{position:absolute;transform-style:preserve-3d}
+.vbolt i{position:absolute;inset:0;border-radius:9px}
+.vbolt.r{left:calc(100% - 58px);width:58px;height:18px;margin-top:-9px;transform:translateZ(calc(var(--dd) / -2)) translateX(calc(var(--vb) * 58px))}
+.vbolt.r i:nth-child(1){transform:translateZ(9px);background:linear-gradient(#fff,#d6d6db 30%,#7c7c82 78%,#c3c3c8)}
+.vbolt.r i:nth-child(2){transform:rotateX(90deg) translateZ(9px);background:linear-gradient(90deg,#fff,#cacacf)}
+.vbolt.v{width:18px;height:58px;margin-left:-9px}
+.vbolt.v i:nth-child(1){transform:translateZ(9px);background:linear-gradient(90deg,#fff,#d6d6db 30%,#7c7c82 78%,#c3c3c8)}
+.vbolt.v i:nth-child(2){transform:rotateY(90deg) translateZ(9px);background:linear-gradient(#fff,#cacacf)}
+.vbolt.tp{top:0;transform:translateZ(calc(var(--dd) / -2)) translateY(calc(var(--vb) * -58px))}
+.vbolt.bm{top:calc(100% - 58px);transform:translateZ(calc(var(--dd) / -2)) translateY(calc(var(--vb) * 58px))}
+.vhinge{width:16px;height:80px;border-radius:8px;background:linear-gradient(90deg,#55565b,#f6f6f8 35%,#a3a4a9 60%,#4b4c51);box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.vlight{width:900px;height:900px;transform:translate(-50%,-50%) translateZ(3px);background:radial-gradient(closest-side,rgba(255,250,235,.55),transparent);pointer-events:none}
+.vfade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(240,233,222,.96) 0,rgba(240,233,222,.85) 32%,rgba(240,233,222,0) 52%)}
+.vspecs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:30px;overflow:hidden;margin-top:70px}
+.vspecs div{background:#fff;padding:30px 28px}
+.vspecs small{display:block;font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:10px}
+.vspecs b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.vphoto{border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;margin-top:20px;background:#fff;border-radius:30px;padding:20px;padding-right:40px}
+.vphoto img{width:200px;height:240px;object-fit:cover;border-radius:18px}
+.vphoto p{color:var(--ink2);font-size:17px;line-height:1.5}
+.vphoto p b{color:var(--ink);font-weight:600}
+
+/* =========================================================
+   ELECTRONIC ACCESS — unlock experience
+   ========================================================= */
+.dx{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-top:60px}
+.dx-stage{position:relative;height:600px;border-radius:36px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#fffdf9,#efe6d8 80%);border:1px solid var(--line)}
+.dx-stage .status{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--ink2);z-index:2}
+.dx-stage .status i{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.15);transition:all .4s}
+.dx-stage.unlocked .status i{background:#30a46c;box-shadow:0 0 0 4px rgba(48,164,108,.18)}
+.dx-stage .relock{position:absolute;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .5s var(--ease);z-index:2}
+.dx-stage.unlocked .relock{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pad{width:100%;max-width:340px;margin:0 auto;border-radius:30px;padding:26px 24px 28px;position:relative;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(0,0,0,.035) 1px 2px),linear-gradient(165deg,#fafafb,#d5d6da 55%,#eeeef1);
+  box-shadow:0 30px 60px rgba(0,0,0,.14),0 2px 4px rgba(0,0,0,.08),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.08)}
+.pad .scr{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#9a9aa0 60%,#55555b);box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.pad .scr::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.2px;margin-top:-.6px;background:#5b5b60;transform:rotate(35deg)}
+.pad .top{display:flex;justify-content:space-between;align-items:center;margin:2px 6px 14px;font-size:10px;letter-spacing:.4em;font-weight:700;color:var(--gold)}
+.led{width:10px;height:10px;border-radius:50%;background:#8b2020;box-shadow:inset 0 1px 2px rgba(0,0,0,.4);transition:all .3s}
+.led.ok{background:#3ef0a0;box-shadow:0 0 14px #3ef0a0}
+.led.err{background:#ff4d4d;box-shadow:0 0 14px #ff4d4d}
+.lcd{height:66px;border-radius:12px;background:linear-gradient(#0e1a14,#09120d);box-shadow:inset 0 3px 10px rgba(0,0,0,.85),0 1px 0 #fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:26px;letter-spacing:.32em;color:#7cf0b4;text-shadow:0 0 12px rgba(124,240,180,.6);margin-bottom:22px;padding-left:.32em}
+.lcd.err{color:#ff7b7b;text-shadow:0 0 12px rgba(255,100,100,.6);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.key{height:58px;border-radius:16px;border:0;cursor:pointer;font-size:22px;font-weight:600;color:#2a2a2e;background:linear-gradient(#ffffff,#d9dade);box-shadow:0 4px 0 #a6a7ac,0 6px 12px rgba(0,0,0,.15),inset 0 1px 0 #fff;transition:transform .08s,box-shadow .08s}
+.key.pr,.key:active{transform:translateY(3px);box-shadow:0 1px 0 #a6a7ac,0 2px 4px rgba(0,0,0,.15),inset 0 1px 0 #fff}
+.key.fn{color:var(--gold);font-size:18px}
+.dx-try{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.dx-try .hint{font-size:14px;color:var(--ink2)}
+.dx-try code{font-family:inherit;font-weight:700;color:var(--gold)}
+.dprod{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.dprod figure{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 22px 26px;text-align:center;transition:transform .6s var(--ease),box-shadow .6s}
+.dprod figure:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.08)}
+.dprod .im{height:220px;border-radius:18px;overflow:hidden;position:relative;background:#fff;margin-bottom:20px;isolation:isolate}
+.dprod .im::before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(24px);opacity:.5;z-index:-1}
+.dprod .im img{height:100%;margin:0 auto;object-fit:contain}
+.dprod figcaption b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.dprod figcaption span{font-size:14px;color:var(--ink2)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip2{font-size:15px;font-weight:500;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* =========================================================
+   COMPARE
+   ========================================================= */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:80px}
+.cmp .col{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cmp .stage{height:300px;display:flex;align-items:center;justify-content:center;width:100%}
+.cmp .sw-dot{width:14px;height:14px;border-radius:50%;margin:30px 0 18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.cmp .tier{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.cmp h3{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:6px 0 8px}
+.cmp .tag{color:var(--ink2);font-size:17px;min-height:48px;max-width:260px}
+.cmp .act{display:flex;gap:18px;align-items:center;margin:22px 0 30px}
+.cmp .act a.tx{color:var(--link);font-size:17px}
+.cmp .act a.tx::after{content:"\00a0›"}
+.cmp ul{list-style:none;width:100%;border-top:1px solid var(--line)}
+.cmp li{padding:26px 10px;border-bottom:1px solid var(--line)}
+.cmp li .v{font-size:28px;font-weight:700;letter-spacing:-.03em}
+.cmp li .l{font-size:14px;color:var(--ink2);margin-top:4px}
+
+/* =========================================================
+   MADE TO ORDER
+   ========================================================= */
+.mto{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:70px}
+.mto .tl{background:#fff;border:1px solid var(--line);border-radius:30px;padding:40px;position:relative;overflow:hidden}
+.mto .tl.big{grid-row:span 2;display:flex;flex-direction:column}
+.mto .num{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.mto h3{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:12px 0 10px}
+.mto p{color:var(--ink2);font-size:17px;line-height:1.45}
+.cube{margin:auto;width:100%;max-width:380px;padding-top:30px}
+.cube path,.cube line{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2.4s var(--ease)}
+.in .cube path,.in .cube line{stroke-dashoffset:0}
+.cube text{fill:var(--gold);font-size:11px;font-weight:700;letter-spacing:.1em;opacity:0;transition:opacity 1s ease 1.6s}
+.in .cube text{opacity:1}
+.orbs{display:flex;gap:20px;margin-top:26px}
+.orbs div{text-align:center;font-size:13px;color:var(--ink2)}
+.orbs i{display:block;width:64px;height:64px;border-radius:50%;margin:0 auto 10px;box-shadow:inset -8px -10px 18px rgba(0,0,0,.4),inset 6px 6px 14px rgba(255,255,255,.35),0 10px 20px rgba(0,0,0,.12);transform:scale(0);transition:transform .9s var(--ease)}
+.in .orbs i{transform:scale(1)}
+.in .orbs div:nth-child(2) i{transition-delay:.15s}.in .orbs div:nth-child(3) i{transition-delay:.3s}
+.lockchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.lockchips span{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);transition:all .4s}
+.lockchips span.hot{border-color:var(--ink);color:#fff;background:var(--ink)}
+
+/* =========================================================
+   SHOWROOM / VISION / FOOTER
+   ========================================================= */
+.show-img{margin-top:70px;border-radius:calc(40px - 20px * var(--sp,0));overflow:hidden;transform:scale(calc(.86 + .14 * var(--sp,0)));transform-origin:50% 30%}
+.show-img img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.way{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;gap:10px;transition:transform .6s var(--ease),box-shadow .6s}
+.way:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.08)}
+.way svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:8px}
+.way h3{font-size:24px;font-weight:700;letter-spacing:-.025em}
+.way p{font-size:16px;color:var(--ink2);line-height:1.45}
+.way .ph{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.way a.go{color:var(--link);font-size:17px;margin-top:auto;padding-top:10px}
+.way a.go::after{content:"\00a0›"}
+.vision{position:relative;overflow:hidden;padding:200px 0;text-align:center}
+.vision .dial2{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;opacity:.45;transform:rotate(var(--vr,0deg))}
+.vision .display{font-weight:300}
+.vision .display strong{font-weight:800}
+footer{background:#18181b;color:#a39d93;font-size:12px;padding:28px 0 40px;border-top:2px solid var(--gold2)}
+footer .fp{line-height:1.6;padding-bottom:16px;border-bottom:1px solid #34322f}
+footer .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:24px 0}
+footer h4{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-weight:600;font-size:11px;margin-bottom:10px}
+footer li{list-style:none;margin-bottom:8px}
+footer a:hover{text-decoration:underline;color:#fff}
+footer .bt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #34322f;padding-top:16px}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1000px){
+  .gnav ul{position:fixed;top:44px;left:0;right:0;flex-direction:column;gap:0;background:rgba(24,24,27,.97);backdrop-filter:blur(20px);padding:10px 40px 30px;transform:translateY(-120%);transition:transform .5s var(--ease);z-index:-1}
+  .gnav.open ul{transform:none}
+  .gnav ul a{display:block;font-size:24px;font-weight:600;padding:10px 0;opacity:1}
+  .burger{display:block}
+  .lnav nav a.l{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .vfade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(240,233,222,.96) 0,rgba(240,233,222,.85) 32%,rgba(240,233,222,0) 52%)}
+.vspecs{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .sec{padding:100px 0}
+  .pin{grid-template-columns:1fr;grid-template-rows:1fr auto;align-content:center}
+  .caps{height:250px;order:2}
+  .cap{left:22px;text-align:center}
+  .cap .lead{margin:0 auto}
+  .cap .h1{font-size:40px;margin-bottom:12px}
+  .scene-stage{order:1;height:360px;padding:60px 42% 0 0}
+  .vcaps{top:auto!important;bottom:3vh;margin-top:0!important;height:240px}
+  .vscale{top:36%}
+  .vfade{background:linear-gradient(0deg,rgba(240,233,222,.96) 0,rgba(240,233,222,.85) 30%,rgba(240,233,222,0) 45%)}
+  .ticks,.spec-pop{display:none}
+  .picker,.dx,.specbox,.mto{grid-template-columns:1fr}
+  .mto .tl.big{grid-row:auto}
+  .pick-stage{height:420px}
+  .dx-stage{height:400px}
+  .dx-stage .safe{transform:scale(.55) translateX(-18%)}
+  .cmp,.ways,.thumbs,.dprod{grid-template-columns:1fr}
+  .cmp .col{padding-bottom:40px}
+  .specbox{padding:30px 22px}
+  .lineup{justify-content:flex-start}
+  .trio{transform:scale(.6);height:220px;margin-top:40px}
+  .vphoto{grid-template-columns:1fr;padding:20px}
+  .vphoto img{width:100%;height:260px}
+  .hero-stage{height:400px}
+  .hero-stage .sc{transform:scale(.64)}
+  .ring{width:480px;height:480px;margin:-230px 0 0 -240px}
+  table.st{font-size:14px}
+  table.st th,table.st td{padding:12px 4px}
+  .hl{height:auto!important}
+  .hl-pin{position:relative;height:auto;padding:100px 0 60px}
+  .hl-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:22px;scrollbar-width:none}
+  .hl-track::-webkit-scrollbar{display:none}
+  .hcard{flex-basis:82vw;height:540px;scroll-snap-align:center}
+  .hl-intro{flex-basis:82vw}
+  .hl-bar{position:relative;bottom:auto;margin-top:30px}
+  .hl-bigtext{display:none}
+}
+@media (max-width:520px){
+  .bento{grid-template-columns:1fr}
+  .tile.s2{grid-column:auto}
+  .vfade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(240,233,222,.96) 0,rgba(240,233,222,.85) 32%,rgba(240,233,222,0) 52%)}
+.vspecs{grid-template-columns:1fr}
+  .hero .ctas{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="gnav" id="gnav">
+  <div class="wrap">
+    <a href="#top" class="brandmark" aria-label="Baztyon">
+      <svg viewBox="0 0 36 40"><path d="M2 3h9v4h4V3h6v4h4V3h9v15c0 11-8 18-16 21C10 36 2 29 2 18z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13 30V17h3v-3h4v3h3v13h-4v-5a1 1 0 0 0-2 0v5z" fill="currentColor"/></svg>
+      <span>BAZTYON</span>
+    </a>
+    <ul>
+      <li><a href="#lifestyle">Lifestyle</a></li>
+      <li><a href="#finish">Standard</a></li>
+      <li><a href="#finish">Premium</a></li>
+      <li><a href="#defender">Defender</a></li>
+      <li><a href="#vault">Strong Room</a></li>
+      <li><a href="#digital">Digital</a></li>
+      <li><a href="#custom">Made to Order</a></li>
+      <li><a href="#visit">Showroom</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="spacer"></div>
+<div class="lnav">
+  <div class="wrap">
+    <span class="t">Safe Lockers</span>
+    <nav>
+      <a class="l" href="#defender">Overview</a>
+      <a class="l" href="#specs">Tech Specs</a>
+      <a class="l" href="#compare">Compare</a>
+      <a class="btn sm" href="#visit">Enquire</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero studio" id="top">
+  <p class="kick">A LEGACY SINCE 1942</p>
+  <h1 class="display">
+    <span class="line-mask"><span>Secure your</span></span>
+    <span class="line-mask"><span class="shine">world.</span></span>
+  </h1>
+  <div class="sub">
+    <p class="lead wrap" style="max-width:640px;margin:22px auto 0">The new Baztyon range. <b>Lifestyle safes, heavy-duty series and strong room doors</b> — from 0.5 ft to 7 ft.</p>
+    <div class="ctas"><a class="btn" href="#visit">Enquire now</a><a class="tx" href="#defender">Watch it open</a></div>
+  </div>
+  <div class="hero-stage">
+    <div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="none" stroke="#c9a062" stroke-opacity=".25"/><circle cx="200" cy="200" r="186" fill="none" stroke="#c9a062" stroke-opacity=".6"/><circle cx="200" cy="200" r="150" fill="none" stroke="#c9a062" stroke-opacity=".18"/><g class="tickg" stroke="#c9a062"></g><path d="M194 4h12l-6 10z" fill="#c9a062"/></svg></div>
+    <div class="sc"><div class="hero-safe"><div class="safe" id="heroSafe" data-idle data-ry="24" data-amp="9" data-bolts="4" data-items="1" style="--c:#2b2b2f;--rx:-9deg;--ry:24deg"></div></div></div>
+  </div>
+  <div class="hero-foot">Pricing on request · Showroom in Manjeri<div class="scroll-cue"></div></div>
+</section>
+
+<!-- ================= DEFENDER SCENE ================= -->
+<section class="scene" id="defender">
+  <div class="pin studio" id="pin">
+    <div class="caps">
+      <div class="cap" data-i="0"><p class="eyebrow">Defender Series</p><h2 class="h1">Armour.<br>Not just a box.</h2><p class="lead">Matte charcoal black with <b>3-layer construction.</b> Our strongest safe, for what can never be replaced.</p></div>
+      <div class="cap" data-i="1"><p class="eyebrow">Turn. Swing. Open.</p><h2 class="h1">Opens like<br>a vault.</h2><p class="lead">A three-spoke handle releases a heavy door on external hinges — revealing a lined interior for <b>documents, cash and valuables.</b></p></div>
+      <div class="cap" data-i="2"><p class="eyebrow">Shooting bolts</p><h2 class="h1">Up to 10<br><span class="gold">steel bolts.</span></h2><p class="lead">Defender throws 6 to 10 shooting bolts. The 6 ft model adds <b>2-side shooting bolts</b> for a lock on every edge.</p></div>
+      <div class="cap" data-i="3"><p class="eyebrow">Plate &amp; mass</p><h2 class="h1">10–12 mm<br>of steel.</h2><p class="lead">Up to <b>1450 kg.</b> Once it's in place, it stays in place.</p></div>
+    </div>
+    <div class="scene-stage"><div class="sc" id="sceneScale"><div class="safe scrub" id="sceneSafe" data-bolts="5" data-items="1" style="--w:300px;--h:400px;--d:280px;--t:20px;--dt:22px;--c:#2a2a2e;--rx:-8deg;--ry:-25deg"></div></div></div>
+    <div class="ticks"><i></i><i></i><i></i><i></i></div>
+    <div class="spec-pop" id="specPop"><div><b class="gold">12 mm</b><span>Max plate</span></div><div><b class="gold">1450 kg</b><span>Defender 6 ft</span></div><div><b class="gold">3 layer</b><span>Construction</span></div></div>
+  </div>
+</section>
+
+<!-- ================= HERITAGE ================= -->
+<section class="sec g1">
+  <div class="wrap">
+    <p class="eyebrow">Since 1942</p>
+    <p class="words" id="words">Established in 1942, Miller Locks has spent over 80 years building safety lockers for businesses, hospitality, institutions and homes. Baztyon carries that commitment into a new chapter. *A *safe *locker *in *every *home.</p>
+  </div>
+</section>
+
+<!-- ================= HIGHLIGHTS (horizontal reel) ================= -->
+<section class="hl g2" id="highlights">
+  <div class="hl-pin">
+    <div class="hl-bigtext" id="hlBig">SECURE YOUR WORLD · BAZTYON ·</div>
+    <div class="hl-track" id="hlTrack">
+      <div class="hl-intro">
+        <p class="eyebrow">Highlights</p>
+        <h2 class="h1">Get the<br>highlights.</h2>
+        <p class="lead">Eight reasons Baztyon belongs in your home, hotel or bank.</p>
+        <div class="arrow"><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Keep scrolling</div>
+      </div>
+      <article class="hcard" style="--img:url(assets/range-banner.jpg)"><div class="im"><img src="assets/range-banner.jpg" alt="Baztyon safe locker range" style="object-position:50% 40%"></div><div class="tx2"><span class="num">01</span><h3>The full range</h3><p>Heavy-duty steel body, drill-resistant build and anti-rust powder coat.</p><span class="chip">0.5 ft – 7 ft</span></div></article>
+      <article class="hcard" style="--img:url(assets/hero-safe.jpg)"><div class="im"><img src="assets/hero-safe.jpg" alt="Defender safe open"></div><div class="tx2"><span class="num">02</span><h3>Defender Series</h3><p>Matte charcoal with 3-layer armour and up to 10 shooting bolts.</p><span class="chip">Up to 1450 kg</span></div></article>
+      <article class="hcard" style="--img:url(assets/series-premium.jpg);--fit:contain;--pad:16px"><div class="im"><img src="assets/series-premium.jpg" alt="Premium bronze safe"></div><div class="tx2"><span class="num">03</span><h3>Premium Series</h3><p>Antique bronze with 8–10 mm plate, shelves, drawer and double locking.</p><span class="chip">Double lock</span></div></article>
+      <article class="hcard" style="--img:url(assets/series-standard.jpg);--fit:contain;--pad:16px"><div class="im"><img src="assets/series-standard.jpg" alt="Standard cream-white safe"></div><div class="tx2"><span class="num">04</span><h3>Standard Series</h3><p>Cream-white finish with 6–10 mm plate and 3–5 shooting bolts.</p><span class="chip">130–200 kg</span></div></article>
+      <article class="hcard" style="--img:url(assets/lifestyle-front.jpg);--fit:contain;--pad:20px"><div class="im"><img src="assets/lifestyle-front.jpg" alt="Lifestyle safe"></div><div class="tx2"><span class="num">05</span><h3>Lifestyle Safes</h3><p>Compact security for homes, villas, hotels and resorts.</p><span class="chip">3 compact sizes</span></div></article>
+      <article class="hcard" style="--img:url(assets/digital-compact.jpg);--fit:contain;--pad:20px"><div class="im"><img src="assets/digital-compact.jpg" alt="Compact digital safe"></div><div class="tx2"><span class="num">06</span><h3>Digital Lockers</h3><p>Electronic keypad safes with override key, plus lock upgrades.</p><span class="chip">Keypad access</span></div></article>
+      <article class="hcard" style="--img:url(assets/strong-room.jpg)"><div class="im"><img src="assets/strong-room.jpg" alt="Strong room door"></div><div class="tx2"><span class="num">07</span><h3>Strong Room Door</h3><p>7 ft tall, 12 heavy-duty bolts and a triple lock.</p><span class="chip">Triple lock</span></div></article>
+      <article class="hcard" style="--img:url(assets/showroom.jpg)"><div class="im"><img src="assets/showroom.jpg" alt="Baztyon showroom"></div><div class="tx2"><span class="num">08</span><h3>Visit the showroom</h3><p>See and feel every series in person in Manjeri.</p><span class="chip">Walk in</span></div></article>
+    </div>
+    <div class="hl-bar"><div class="rail"><i id="hlFill"></i></div><span class="cnt" id="hlCnt">01 / 08</span></div>
+  </div>
+</section>
+
+<!-- ================= BENTO ================= -->
+<section class="sec g1">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow rv">By the numbers</p><h2 class="h1 rv">Heavy is<br>the point.</h2></div>
+    <div class="bento">
+      <div class="tile warm s2 rv"><span class="k">Defender 6 ft</span><div><div class="n gold"><span data-count="1450">0</span><small>kg</small></div><p>Up to 1450 kg of matte charcoal armour.</p></div></div>
+      <div class="tile rv d1"><span class="k">Plate</span><div><div class="n"><span data-count="12">0</span><small>mm</small></div><p>Maximum plate thickness.</p></div></div>
+      <div class="tile rv d2"><span class="k">Bolts</span><div><div class="n"><span data-count="10">0</span></div><p>Shooting bolts on Defender 6 ft.</p></div></div>
+      <div class="tile rv"><span class="k">Experience</span><div><div class="n gold"><span data-count="80">0</span><small>+</small></div><p>Years since 1942.</p></div></div>
+      <div class="tile warm s2 rv d1"><span class="k">Size range</span><div><div class="n">0.5–7<small>ft</small></div><p>From a wardrobe safe to a 7 ft strong room door.</p></div></div>
+      <div class="tile rv d2"><span class="k">Armour</span><div class="layers"><i></i><i></i><i></i></div><div><div class="n" style="font-size:56px">3-layer</div><p>Defender construction.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINISH PICKER ================= -->
+<section class="sec g2" id="finish">
+  <div class="wrap center"><p class="eyebrow rv">Heavy-Duty Series · 2 ft – 6 ft</p><h2 class="h1 rv">Three finishes.<br>Three levels of armour.</h2></div>
+  <div class="wrap picker">
+    <div class="pick-stage rv">
+      <span class="tier fade-swap" id="pTier">TIER 01</span>
+      <div class="safe" id="pickSafe" data-idle data-ry="-24" data-amp="14" data-bolts="4" style="--c:#e6dfcf;--rx:-8deg;--ry:-24deg;--sheen:.25"></div>
+    </div>
+    <div class="rv d1">
+      <div class="sws" role="radiogroup" aria-label="Choose finish">
+        <button class="sw on" data-i="0" style="background:#e6dfcf" aria-label="Cream-white — Standard"></button>
+        <button class="sw" data-i="1" style="background:linear-gradient(135deg,#9a6a40,#5e3a20)" aria-label="Antique bronze — Premium"></button>
+        <button class="sw" data-i="2" style="background:#2b2b2f" aria-label="Matte charcoal — Defender"></button>
+      </div>
+      <p class="sw-name" id="pSw">Cream-white</p>
+      <div class="fade-swap" id="pBody">
+        <h3 class="p-name" id="pName">Standard Series</h3>
+        <p class="p-desc" id="pDesc">Cream-white finish with 6–10 mm plate. Dependable everyday protection for homes and offices.</p>
+        <div class="p-stats"><div><b id="pW">130–200</b><span>Weight, kg</span></div><div><b id="pB">3–5</b><span>Shooting bolts</span></div><div><b id="pP">6–10</b><span>Plate, mm</span></div></div>
+      </div>
+      <div class="more" style="justify-content:flex-start"><a href="#specs">Compare sizes</a><a href="#visit">Enquire</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIZES ================= -->
+<section class="sec g1" id="specs">
+  <div class="wrap center"><p class="eyebrow rv">Tech Specs</p><h2 class="h1 rv">Seven sizes.<br>Drawn to scale.</h2><p class="lead rv" style="margin-top:16px">Tap a size to compare Standard, Premium and Defender.</p></div>
+  <div class="wide">
+    <div class="lineup rv" id="lineup">
+      <svg class="person" id="person" viewBox="0 0 40 120" fill="#1d1d1f" aria-hidden="true"><circle cx="20" cy="11" r="10"/><path d="M7 26h26l4 44h-8l-2 50h-6l-1-38h-2l-1 38h-6l-2-50H3z"/></svg>
+    </div>
+    <div class="floorline"></div>
+  </div>
+  <div class="wrap">
+    <div class="specbox rv">
+      <div><div class="big gold" id="sTitle">2 FT</div><p class="ext" id="sExt">H 27 · W 22 · D 22 in</p><div class="wbars" id="wbars"></div></div>
+      <div>
+        <table class="st" id="sTable"><thead><tr><th></th><th><i style="background:#e6dfcf"></i>Standard</th><th><i style="background:#7b4e2c"></i>Premium</th><th><i style="background:#2b2b2f"></i>Defender</th></tr></thead><tbody id="sBody"></tbody></table>
+        <p class="fine">Dimensions are external, in inches. A dash (—) means the detail was not stated in the source quotation. Digital and manual number lock upgrades are available across heavy-duty models. Pricing is provided in a separate price list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIFESTYLE ================= -->
+<section class="sec g2" id="lifestyle">
+  <div class="wrap center"><p class="eyebrow rv">Lifestyle Safes</p><h2 class="h1 rv">Small safe.<br>Serious security.</h2><p class="lead rv" style="max-width:660px;margin:18px auto 0">Premium protection for <b>homes, villas, hotels and resorts.</b> Three compact sizes, shown here to scale.</p></div>
+  <div class="wrap">
+    <div class="trio rv">
+      <div class="item"><div class="safe" data-idle data-ry="-26" data-amp="10" data-handle="knob" data-bolts="2" style="--w:168px;--h:126px;--d:126px;--t:11px;--dt:12px;--c:#253456;--sheen:.18;--rx:-12deg;--ry:-26deg"></div><div class="lbl"><b>9 × 12 × 9</b><span>inches · H × W × D</span></div></div>
+      <div class="item pop"><div class="safe" data-idle data-ry="-26" data-amp="10" data-handle="knob" data-bolts="2" style="--w:182px;--h:140px;--d:154px;--t:11px;--dt:12px;--c:#253456;--sheen:.18;--rx:-12deg;--ry:-26deg"></div><div class="lbl"><b>10 × 13 × 11</b><span>inches · H × W × D</span></div></div>
+      <div class="item"><div class="safe" data-idle data-ry="-26" data-amp="10" data-handle="knob" data-bolts="3" style="--w:210px;--h:168px;--d:168px;--t:12px;--dt:13px;--c:#253456;--sheen:.18;--rx:-12deg;--ry:-26deg"></div><div class="lbl"><b>12 × 15 × 12</b><span>inches · H × W × D</span></div></div>
+    </div>
+    <div class="thumbs">
+      <figure class="rv"><img src="assets/lifestyle-angled.jpg" alt="Lifestyle safe angled"><figcaption>Angled view</figcaption></figure>
+      <figure class="rv d1"><img src="assets/lifestyle-front.jpg" alt="Lifestyle safe front"><figcaption>Front view</figcaption></figure>
+      <figure class="rv d2"><img src="assets/lifestyle-open.jpg" alt="Lifestyle safe open"><figcaption>Open view</figcaption></figure>
+    </div>
+    <div class="ltable rv">
+      <table>
+        <thead><tr><th>Model</th><th>H</th><th>W</th><th>D</th><th>Weight</th><th>Bolts</th></tr></thead>
+        <tbody>
+          <tr><td>Home – Single Lock Iron Key</td><td>8</td><td>10</td><td>8</td><td>20 kg</td><td>2</td></tr>
+          <tr><td>Home – Double Lock SS Key</td><td>10</td><td>15</td><td>11</td><td>25 kg</td><td>2</td></tr>
+          <tr><td>Standard – Single Lock</td><td>12</td><td>16</td><td>10</td><td>—</td><td>2</td></tr>
+          <tr><td>Home – Double Lock SS Key</td><td>12</td><td>18</td><td>14</td><td>—</td><td>3</td></tr>
+          <tr><td>Standard – Single Lock</td><td>19</td><td>14</td><td>12</td><td>—</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTITUTIONAL — VAULT SCENE ================= -->
+<section class="vscene" id="vault">
+  <div class="vpin">
+    <div class="vstage">
+      <div class="vscale" id="vscale"><div class="vpersp"><div class="vrig" id="vrig">
+        <div class="vp vwall vw-t"></div><div class="vp vwall vw-b"></div><div class="vp vwall vw-l"></div><div class="vp vwall vw-r"></div>
+        <div class="vp vfloor"></div>
+        <div class="vp vlight"></div>
+        <div class="vp vch vc-l"></div><div class="vp vch vc-r"></div><div class="vp vc-t"></div><div class="vp vc-b"></div>
+        <div class="vp vroom lockers vr-l"></div><div class="vp vroom lockers vr-r"></div><div class="vp vroom vr-t"></div><div class="vp vroom vr-b"></div><div class="vp vroom lockers vr-back"></div>
+        <div class="vp vgate"><div class="vgpv"><div class="gface"><span class="strap" style="top:18%"></span><span class="strap" style="top:50%"></span><span class="strap" style="top:82%"></span><span class="glock"></span></div></div></div>
+        <div class="vp vframe"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i></div>
+        <div class="vp vhinge" style="transform:translate(-50%,-50%) translate3d(calc(var(--ow) / -2 - 4px),calc(var(--oh) * -.34),10px)"></div>
+        <div class="vp vhinge" style="transform:translate(-50%,-50%) translate3d(calc(var(--ow) / -2 - 4px),0px,10px)"></div>
+        <div class="vp vhinge" style="transform:translate(-50%,-50%) translate3d(calc(var(--ow) / -2 - 4px),calc(var(--oh) * .34),10px)"></div>
+        <div class="vp vdoor"><div class="vdpv">
+          <div class="vdb"></div>
+          <i class="vde l"></i><i class="vde r"></i><i class="vde t"></i><i class="vde b"></i>
+          <div id="vbolts"></div>
+          <div class="vdf"><div class="pn"></div><div class="plate">BAZTYON</div><span class="vkh" style="top:44%"></span><span class="vkh" style="top:56%"></span><span class="vdial"></span></div>
+        </div></div>
+      </div></div></div>
+    </div>
+    <div class="vfade"></div>
+    <div class="caps vcaps" style="position:absolute;top:50%;margin-top:-170px;left:0;right:0">
+      <div class="cap vc" data-i="0"><p class="eyebrow">Institutional Security</p><h2 class="h1">The Strong<br>Room Door.</h2><p class="lead">7 feet tall. 48 inches wide. Built for <b>banks, institutions and businesses</b> that can't compromise.</p></div>
+      <div class="cap vc" data-i="1"><p class="eyebrow">10-inch channel</p><h2 class="h1">Opens on<br>a fortress.</h2><p class="lead">A 12 mm door swings clear of a <b>10-inch steel channel</b> set into the wall.</p></div>
+      <div class="cap vc" data-i="2"><p class="eyebrow">Shooting bolts</p><h2 class="h1">Twelve<br><span class="gold">heavy-duty bolts.</span></h2><p class="lead">They throw from three edges of the door <b>deep into the channel.</b></p></div>
+      <div class="cap vc" data-i="3"><p class="eyebrow">Triple lock + grill gate</p><h2 class="h1">Then a<br>second line.</h2><p class="lead">A grill gate behind the door, <b>triple locking, 7-inch keys</b> and 12 SS keys.</p></div>
+    </div>
+  </div>
+</section>
+<section class="g2" style="padding:20px 0 150px">
+  <div class="wrap">
+    <div class="vspecs rv">
+      <div><small>HEIGHT</small><b>7 feet</b></div><div><small>WIDTH</small><b>48 inch</b></div><div><small>CHANNEL DEPTH</small><b>10 inch</b></div><div><small>SHOOTING BOLTS</small><b>12 heavy-duty</b></div>
+      <div><small>DOOR THICKNESS</small><b>12 mm</b></div><div><small>LOCKING</small><b>Triple lock</b></div><div><small>KEY LENGTH</small><b>7 inch</b></div><div><small>KEYS / GRILL GATE</small><b>12 SS keys</b></div>
+    </div>
+    <div class="vphoto rv"><img src="assets/strong-room.jpg" alt="Strong room door at the factory"><p><b>Built at our facility, installed at yours.</b> Every strong room door is made to order. Loading, unloading, transport, GST and name board are excluded from the quotation.</p></div>
+  </div>
+</section>
+
+<!-- ================= ELECTRONIC ACCESS ================= -->
+<section class="sec g1" id="digital">
+  <div class="wrap center"><p class="eyebrow rv">Electronic Access</p><h2 class="h1 rv">Your code<br>is the key.</h2><p class="lead rv" style="max-width:640px;margin:16px auto 0">Type the code on the keypad and <b>watch the safe unlock.</b></p></div>
+  <div class="wide">
+    <div class="dx">
+      <div class="dx-stage rv" id="dxStage">
+        <div class="status"><i></i><span id="dxStatus">LOCKED</span></div>
+        <div class="safe" id="dxSafe" data-handle="keypad" data-bolts="3" data-items="1" style="--w:380px;--h:270px;--d:300px;--t:16px;--dt:20px;--c:#1f1f22;--sheen:.14;--rx:-10deg;--ry:14deg"></div>
+        <button class="btn relock" id="relock">Close &amp; lock</button>
+      </div>
+      <div class="rv d1">
+        <div class="pad" id="pad">
+          <span class="scr" style="left:12px;top:12px"></span><span class="scr" style="right:12px;top:12px"></span><span class="scr" style="left:12px;bottom:12px"></span><span class="scr" style="right:12px;bottom:12px"></span>
+          <div class="top"><span>BAZTYON</span><span class="led" id="led"></span></div>
+          <div class="lcd" id="lcd">ENTER</div>
+          <div class="keys" id="keys"></div>
+        </div>
+        <div class="dx-try"><span class="hint">Code: <code>1942</code></span><button class="btn line sm" id="showMe" style="font-size:14px;padding:8px 16px">Show me</button></div>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0">
+      <div class="chips" style="justify-content:center;margin-top:50px"><span class="chip2 on">Digital number lock</span><span class="chip2 on">Manual number lock</span><span class="chip2">Override key</span><span class="chip2">Available across heavy-duty models</span></div>
+      <div class="dprod">
+        <figure class="rv"><div class="im" style="--img:url(assets/digital-compact.jpg)"><img src="assets/digital-compact.jpg" alt="Compact digital safe"></div><figcaption><b>Compact Digital</b><span>Keypad with override key</span></figcaption></figure>
+        <figure class="rv d1"><div class="im" style="--img:url(assets/digital-bronze.jpg)"><img src="assets/digital-bronze.jpg" alt="Bronze digital safe"></div><figcaption><b>Bronze Digital</b><span>Keypad safe in bronze</span></figcaption></figure>
+        <figure class="rv d2"><div class="im" style="--img:url(assets/digital-full.jpg)"><img src="assets/digital-full.jpg" alt="Full-height digital locker"></div><figcaption><b>Full-Height Digital</b><span>Keypad with handle bolt work</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="sec g2" id="compare">
+  <div class="wrap center"><h2 class="h1 rv">Which Baztyon is<br>right for you?</h2></div>
+  <div class="wrap cmp">
+    <div class="col rv">
+      <div class="stage"><div class="safe cmp-safe" data-bolts="3" style="--w:150px;--h:200px;--d:140px;--t:11px;--dt:12px;--c:#e6dfcf;--sheen:.25;--rx:-8deg;--ry:-24deg;transition:--c .9s,--open 1.2s var(--ease),--glow 1.2s,--ry 1.2s var(--ease)"></div></div>
+      <span class="sw-dot" style="background:#e6dfcf"></span><span class="tier">TIER 01</span><h3>Standard</h3><p class="tag">Cream-white. Everyday protection for homes and offices.</p>
+      <div class="act"><a class="btn" href="#visit">Enquire</a><a class="tx" href="#specs">Specs</a></div>
+      <ul><li><div class="v">6–10 mm</div><div class="l">Plate thickness</div></li><li><div class="v">3–5</div><div class="l">Shooting bolts</div></li><li><div class="v">130–200 kg</div><div class="l">Weight</div></li><li><div class="v">Key lock</div><div class="l">Iron or 4-inch key</div></li><li><div class="v">2–6 ft</div><div class="l">Sizes</div></li></ul>
+    </div>
+    <div class="col rv d1">
+      <div class="stage"><div class="safe cmp-safe" data-bolts="4" style="--w:150px;--h:200px;--d:140px;--t:11px;--dt:12px;--c:#6e4527;--sheen:.3;--rx:-8deg;--ry:-24deg;transition:--c .9s,--open 1.2s var(--ease),--glow 1.2s,--ry 1.2s var(--ease)"></div></div>
+      <span class="sw-dot" style="background:#7b4e2c"></span><span class="tier">TIER 02</span><h3>Premium</h3><p class="tag">Antique bronze. Double locking with SS keys.</p>
+      <div class="act"><a class="btn" href="#visit">Enquire</a><a class="tx" href="#specs">Specs</a></div>
+      <ul><li><div class="v">8–10 mm</div><div class="l">Plate thickness</div></li><li><div class="v">4–5</div><div class="l">Shooting bolts</div></li><li><div class="v">200–360 kg</div><div class="l">Weight</div></li><li><div class="v">Double lock</div><div class="l">SS key</div></li><li><div class="v">2–6 ft</div><div class="l">Sizes</div></li></ul>
+    </div>
+    <div class="col rv d2">
+      <div class="stage"><div class="safe cmp-safe" data-bolts="5" style="--w:150px;--h:200px;--d:140px;--t:11px;--dt:12px;--c:#2b2b2f;--rx:-8deg;--ry:-24deg;transition:--c .9s,--open 1.2s var(--ease),--glow 1.2s,--ry 1.2s var(--ease)"></div></div>
+      <span class="sw-dot" style="background:#2b2b2f"></span><span class="tier">TIER 03</span><h3>Defender</h3><p class="tag">Matte charcoal. 3-layer armour, our strongest.</p>
+      <div class="act"><a class="btn" href="#visit">Enquire</a><a class="tx" href="#specs">Specs</a></div>
+      <ul><li><div class="v">10–12 mm</div><div class="l">Plate thickness</div></li><li><div class="v">6–10</div><div class="l">Shooting bolts</div></li><li><div class="v">350–1450 kg</div><div class="l">Weight</div></li><li><div class="v">Double lock</div><div class="l">SS keys · 2-side bolts on 6 ft</div></li><li><div class="v">2–6 ft</div><div class="l">Sizes</div></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MADE TO ORDER ================= -->
+<section class="sec" id="custom" style="background:var(--bg2)">
+  <div class="wrap center"><p class="eyebrow rv">Made to Order</p><h2 class="h1 rv">Built to your<br>exact requirements.</h2></div>
+  <div class="wrap mto">
+    <div class="tl big rv">
+      <span class="num">01 · DIMENSIONS</span><h3>Any height × width × depth.</h3>
+      <p>Sized to your space — from compact home safes to 6 ft heavy-duty safes and the 7 ft strong room door.</p>
+      <svg class="cube" viewBox="0 0 300 240" fill="none" stroke="#9c7231" stroke-width="1.4">
+        <path d="M60 80 L150 40 L250 70 L160 112 Z"/><path d="M60 80 L60 190 L160 222 L160 112"/><path d="M250 70 L250 180 L160 222"/>
+        <line x1="40" y1="82" x2="40" y2="192" stroke-dasharray="3 4"/><line x1="60" y1="206" x2="160" y2="238" stroke-dasharray="3 4"/><line x1="262" y1="182" x2="262" y2="72" stroke-dasharray="3 4"/>
+        <text x="8" y="140">H</text><text x="100" y="236">W</text><text x="270" y="130">D</text>
+      </svg>
+    </div>
+    <div class="tl rv d1"><span class="num">02 · FINISHES</span><h3>Three signature finishes.</h3>
+      <div class="orbs"><div><i style="background:#e6dfcf"></i>Cream-white</div><div><i style="background:radial-gradient(circle at 35% 30%,#b07a4a,#5e3a20)"></i>Antique bronze</div><div><i style="background:#2b2b2f"></i>Matte charcoal</div></div></div>
+    <div class="tl rv d2"><span class="num">03 · LOCKING</span><h3>Locking configurations.</h3>
+      <div class="lockchips" id="lockchips"><span>Iron key</span><span>SS key</span><span>Double lock</span><span>Triple lock</span><span>Digital number lock</span><span>Manual number lock</span></div></div>
+  </div>
+</section>
+
+<!-- ================= SHOWROOM ================= -->
+<section class="sec g1" id="visit">
+  <div class="wrap center"><p class="eyebrow rv">Visit us</p><h2 class="h1 rv">See it. Touch it.<br>Feel the weight.</h2><p class="lead rv" style="margin-top:16px">Pricing is provided in a separate price list. Ask our sales desk for the latest.</p></div>
+  <div class="wide"><div class="show-img" id="showImg"><img src="assets/showroom.jpg" alt="Baztyon showroom, Manjeri"></div></div>
+  <div class="wrap">
+    <div class="ways">
+      <div class="way rv"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 1-.6 1.8c-3.5.3-7.5-3.7-7.2-7.2l1.8-.6 1 2z"/></svg><h3>WhatsApp &amp; Sales</h3><span class="ph">+91 9744 250 501</span><p>Main sales desk for quotes, price lists and custom orders.</p><a class="go" href="https://wa.me/919744250501">Chat on WhatsApp</a></div>
+      <div class="way rv d1"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Call us</h3><span class="ph" style="font-size:21px">+91 9744 250 504<br>+91 9744 250 502</span><p>Other contacts for support and enquiries.</p><a class="go" href="tel:+919744250504">Call now</a></div>
+      <div class="way rv d2"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Showroom</h3><p style="font-size:19px;color:var(--ink);font-weight:600">Chengana – Pandikkad Road Bypass, Manjeri</p><p>Walk in to see every series in person.</p><a class="go" href="https://www.google.com/maps/search/?api=1&query=Chengana+Pandikkad+Road+Bypass+Manjeri">Get directions</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISION ================= -->
+<section class="vision studio" id="vision">
+  <svg class="dial2" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198" fill="none" stroke="#c9a062" stroke-opacity=".3"/><circle cx="200" cy="200" r="186" fill="none" stroke="#c9a062" stroke-opacity=".6"/><g class="tickg" stroke="#c9a062"></g></svg>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow rv" style="font-size:13px;letter-spacing:.4em">OUR VISION</p>
+    <h2 class="display rv">A safe locker in<br><strong class="gold">every home.</strong></h2>
+    <div class="rv" style="margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap"><a class="btn gold-b" href="#visit">Find your safe</a><a class="btn line" href="https://wa.me/919744250501">WhatsApp us</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fp">Specifications are as listed in the Baztyon product catalogue. A dash (—) means the detail was not stated in the source quotation. No unstated certification, fire-rating duration, warranty period, material grade or testing standard is implied. 3D renders are illustrative; product photographs are representative.</p>
+    <div class="cols">
+      <div><h4>Lifestyle</h4><ul><li><a href="#lifestyle">Home Safes</a></li><li><a href="#lifestyle">Hotel &amp; Resort</a></li><li><a href="#lifestyle">Sizes</a></li></ul></div>
+      <div><h4>Heavy-Duty</h4><ul><li><a href="#finish">Standard Series</a></li><li><a href="#finish">Premium Series</a></li><li><a href="#defender">Defender Series</a></li><li><a href="#specs">Tech Specs</a></li></ul></div>
+      <div><h4>Institutional</h4><ul><li><a href="#vault">Strong Room Door</a></li><li><a href="#digital">Digital Lockers</a></li><li><a href="#custom">Made to Order</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#visit">Request Price List</a></li><li><a href="#digital">Lock Upgrades</a></li><li><a href="#compare">Compare Series</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#top">Heritage since 1942</a></li><li><a href="#visit">Showroom</a></li><li><a href="#visit">Contact</a></li></ul></div>
+    </div>
+    <div class="bt"><span>Copyright © 2026 Baztyon. All rights reserved. · Website design preview</span><span>Secure Your World · Manjeri, Kerala</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eo = t => 1 - Math.pow(1 - t, 3);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = () => innerWidth < 820;
+
+/* =============== 3D safe builder =============== */
+const LOGO = '<svg viewBox="0 0 36 40"><path d="M2 3h9v4h4V3h6v4h4V3h9v15c0 11-8 18-16 21C10 36 2 29 2 18z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13 30V17h3v-3h4v3h3v13h-4v-5a1 1 0 0 0-2 0v5z" fill="currentColor"/></svg>';
+let uid = 0;
+const wheel = id => `<svg class="wheel" viewBox="-50 -50 100 100"><defs>
+ <linearGradient id="sp${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5d5d63"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#b4b4ba"/><stop offset="1" stop-color="#4a4a50"/></linearGradient>
+ <radialGradient id="bl${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9c9cf"/><stop offset="1" stop-color="#3e3e44"/></radialGradient></defs>
+ <g>${[0, 120, 240].map(a => `<g transform="rotate(${a})"><rect x="-3" y="-39" width="6" height="36" rx="3" fill="url(#sp${id})"/><circle cy="-41" r="6.5" fill="url(#bl${id})"/></g>`).join('')}</g>
+ <circle r="14" fill="url(#bl${id})"/><circle r="9" fill="#2b2b30"/><circle r="6.5" fill="url(#bl${id})"/></svg>`;
+const cub = (w, h, d, x, y, z, k) => `<div class="cb ${k}" style="--cw:${w};--chh:${h};--cdd:${d};transform:translate3d(${x},${y},${z})"><i class="q qf"></i><i class="q qt"></i><i class="q ql"></i><i class="q qr"></i></div>`;
+function buildSafe(el) {
+  const id = uid++, n = +(el.dataset.bolts || 4), type = el.dataset.handle || 'wheel';
+  const shelves = type === 'wheel', items = el.dataset.items;
+  let bolts = '';
+  for (let i = 0; i < n; i++) bolts += `<div class="bolt" style="top:${(i + 1) / (n + 1) * 100}%"><i></i><i></i></div>`;
+  let front = '<div class="panel"></div>';
+  if (type === 'wheel') front += `<div class="brand">${LOGO}<span>BAZTYON</span></div>${wheel(id)}<div class="esc"></div>`;
+  if (type === 'knob') front += `<div class="brand" style="top:1.1em">${LOGO}<span>BAZTYON</span></div><div class="slot"></div><div class="knob"></div>`;
+  if (type === 'keypad') front += `<div class="brand" style="top:1em">${LOGO}</div><div class="kpanel"><div class="kk"></div><div class="klcd"><b>ENTER</b></div><span class="kled"></span><div class="kgrid">${'<i></i>'.repeat(12)}</div></div>`;
+  let inside = '';
+  if (items) {
+    const fy = 'calc(var(--h) / 2 - var(--t) - .55em)';
+    inside += cub('3.6em', '1.1em', '1.9em', '-6.2em', fy, '0px', 'gold') + cub('3.6em', '1.1em', '1.9em', '-2.4em', fy, '0px', 'gold') + cub('3.6em', '1.1em', '1.9em', '-4.3em', 'calc(var(--h) / 2 - var(--t) - 1.65em)', '0px', 'gold');
+    if (shelves) {
+      inside += cub('7em', '1.4em', '5.2em', '2.4em', 'calc(var(--h) * -.14 - .7em)', '0px', 'doc') + cub('7.4em', '.35em', '5.6em', '2.4em', 'calc(var(--h) * -.14 - 1.58em)', '0px', 'fold');
+      inside += cub('4.4em', '2.2em', '3.4em', '3.2em', 'calc(var(--h) * .12 - 1.1em)', '0px', 'jb');
+    } else {
+      inside += cub('4.4em', '2.6em', '3.6em', '4em', 'calc(var(--h) / 2 - var(--t) - 1.3em)', '0px', 'jb');
+    }
+  }
+  el.innerHTML = `<div class="rig">
+    <div class="f bk"></div><div class="f ib"></div><div class="f il"></div><div class="f ir"></div><div class="f it"></div><div class="f ibt"></div>
+    ${shelves ? '<div class="f sh s1"></div><div class="f sh s2"></div>' : ''}${inside}
+    <div class="f rt"></div><div class="f lt"></div><div class="f tp"></div><div class="f bt"></div>
+    <div class="frm"><i class="ft"></i><i class="fb"></i><i class="fl"></i><i class="fr"></i></div>
+    <div class="hg" style="--y:calc(var(--h) * -.28)"></div><div class="hg" style="--y:calc(var(--h) * .28)"></div>
+    <div class="ftp" style="--x:calc(var(--w) * -.36);--z:calc(var(--d) * .36)"></div><div class="ftp" style="--x:calc(var(--w) * .36);--z:calc(var(--d) * .36)"></div>
+    <div class="door"><div class="pv">
+      <div class="dback"></div><div class="de a"></div><div class="de b"></div><div class="dte"></div>
+      <div class="bolts">${bolts}</div>
+      <div class="dfront">${front}</div>
+    </div></div></div>`;
+}
+
+/* =============== sizes lineup (3D, to scale) =============== */
+const D = '—';
+const SPECS = {
+  '2 ft':   { e: [27, 22, 22], r: { Weight: ['130 kg', '200 kg', '350 kg'], 'Shooting bolts': [3, 5, 6], Thickness: ['6 mm', '8 mm', '10 mm'], Construction: [D, D, '3 layer'], Key: ['4" single-lock iron', '4" SS key', '5" SS key (4 keys)'] } },
+  '2.5 ft': { e: [31, 26, 25], r: { Weight: ['140 kg', '230 kg', '480 kg'], 'Shooting bolts': [3, 5, 6], Thickness: ['6 mm', D, '10 mm'], Construction: [D, D, '3 layer'], Key: ['4 inch', '4 inch', '6 inch'], Lock: [D, 'Double lock', 'Double lock'] } },
+  '3 ft':   { e: [36, 27, 26], r: { Weight: ['155 kg', '250 kg', '600 kg'], 'Shooting bolts': [3, 5, 6], Thickness: ['6 mm', '8 mm', D], Construction: [D, D, '3 layer'], Key: [D, '4" SS key', '6 inch'], Lock: [D, 'Double lock', 'Double lock / 4 SS key'] } },
+  '3.5 ft': { e: [42, 28, 28], r: { Weight: ['165 kg', '265 kg', '720 kg'], 'Shooting bolts': [3, 4, 8], Thickness: ['6 mm', '8 mm', '10 mm'], Construction: [D, D, '3 layer'], Key: [D, '6 inch', '6 inch'], Lock: [D, 'Double lock', '4 double lock / 8 key'] } },
+  '4 ft':   { e: [48, 28, 27], r: { Weight: ['175 kg', '275 kg', '900 kg'], 'Shooting bolts': [4, 4, 8], Thickness: ['6 mm', '8 mm', '10 mm'], Construction: [D, D, '3 layer'], Key: [D, '6 inch', '6" SS key'], Lock: [D, 'Double lock', D] } },
+  '5 ft':   { e: [61, 31, 30], r: { Weight: ['185 kg', '310 kg', '1200 kg'], 'Shooting bolts': [4, 5, 8], Thickness: ['10 mm', '10 mm', '10 mm'], Construction: [D, D, '3 layer'], Key: [D, '6 inch key', '7" SS key'], Lock: [D, 'Double lock', 'Double lock, 2 side'] } },
+  '6 ft':   { e: [71, 35, 31], r: { Weight: ['200 kg', '360 kg', '1450 kg'], 'Shooting bolts': [5, 5, 10], Thickness: [D, '8 mm', '12 mm'], Construction: [D, D, '3 layer'], Key: [D, D, '6 inch'], Lock: [D, '6" double lock', '4 double lock / 8 SS key'], Additional: [D, D, '2 side shooting bolt'] } }
+};
+const lineup = $('#lineup'), K = mobile() ? 2.1 : 3.2;
+$('#person').style.height = 68 * K + 'px';
+Object.keys(SPECS).forEach((k, i) => {
+  const [H, W, Dp] = SPECS[k].e;
+  const b = document.createElement('button');
+  b.className = 'lu' + (i === 0 ? ' on' : ''); b.setAttribute('aria-label', k + ' safe');
+  const w = W * K, h = H * K, d = Dp * K, t = Math.max(5, w * .075);
+  b.innerHTML = `<div class="safe" data-bolts="${Math.min(5, 3 + (i >> 1))}" style="--w:${w}px;--h:${h}px;--d:${d}px;--t:${t}px;--dt:${t}px;--c:#2b2b2f;--rx:-7deg;--ry:-22deg"></div><span>${k}</span>`;
+  b.onclick = () => {
+    $$('.lu').forEach(x => { x.classList.remove('on'); const s = $('.safe', x); s.style.setProperty('--open', '0deg'); s.style.setProperty('--glow', '0'); });
+    b.classList.add('on'); const s = $('.safe', b); s.style.setProperty('--open', '38deg'); s.style.setProperty('--glow', '1'); showSpec(k);
+  };
+  lineup.appendChild(b);
+});
+
+$$('.safe').forEach(buildSafe);
+setTimeout(() => { const s = $('.lu.on .safe'); s.style.setProperty('--open', '38deg'); s.style.setProperty('--glow', '1'); }, 800);
+
+/* dial ticks */
+$$('.tickg').forEach(g => {
+  let h = '';
+  for (let i = 0; i < 120; i++) {
+    const a = i * 3 * Math.PI / 180, big = i % 10 === 0, mid = i % 5 === 0, L = big ? 16 : mid ? 10 : 6, r1 = 182, r2 = r1 - L;
+    h += `<line x1="${(200 + r1 * Math.sin(a)).toFixed(1)}" y1="${(200 - r1 * Math.cos(a)).toFixed(1)}" x2="${(200 + r2 * Math.sin(a)).toFixed(1)}" y2="${(200 - r2 * Math.cos(a)).toFixed(1)}" stroke-width="${big ? 2 : 1}" stroke-opacity="${big ? 1 : .55}"/>`;
+  }
+  g.innerHTML = h;
+});
+
+/* intro */
+const hero = $('#heroSafe');
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'), 60));
+setTimeout(() => hero.style.setProperty('--handle', '-120deg'), 1100);
+setTimeout(() => { hero.style.setProperty('--open', '40deg'); hero.style.setProperty('--glow', '1'); }, 1700);
+
+/* nav */
+const gnav = $('#gnav');
+$('#burger').onclick = () => gnav.classList.toggle('open');
+$$('#gnav ul a').forEach(a => a.onclick = () => gnav.classList.remove('open'));
+
+/* reveal */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+$$('.rv').forEach(el => rio.observe(el));
+
+/* idle + pointer parallax */
+const idle = $$('[data-idle]').map((el, i) => ({ el, base: +el.dataset.ry, amp: +el.dataset.amp, ph: i * .7, vis: false }));
+const vio = new IntersectionObserver(es => es.forEach(e => { const o = idle.find(x => x.el === e.target); if (o) o.vis = e.isIntersecting; }));
+idle.forEach(o => vio.observe(o.el));
+let mx = 0, my = 0, smx = 0, smy = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+(function loop(t) {
+  smx += (mx - smx) * .05; smy += (my - smy) * .05;
+  const s = t / 1000;
+  idle.forEach(o => {
+    if (!o.vis) return;
+    o.el.style.setProperty('--ry', (o.base + Math.sin(s * .45 + o.ph) * o.amp + smx * 16).toFixed(2) + 'deg');
+    if (o.el === hero) o.el.style.setProperty('--rx', (-9 + smy * -8).toFixed(2) + 'deg');
+  });
+  if (!reduce) requestAnimationFrame(loop);
+})(0);
+
+/* =============== scroll engine =============== */
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const scene = $('#defender'), ss = $('#sceneSafe'), sScale = $('#sceneScale');
+const caps = $$('.cap:not(.vc)', scene), ticks = $$('.ticks i', scene), pop = $('#specPop');
+const vscene = $('#vault'), vrig = $('#vrig'), vscale = $('#vscale'), vcaps = $$('.vc');
+const showImg = $('#showImg'), vision = $('#vision'), dial2 = $('.dial2');
+const hl = $('#highlights'), hlTrack = $('#hlTrack'), hlBig = $('#hlBig'), hlFill = $('#hlFill'), hlCnt = $('#hlCnt'), hcards = $$('.hcard');
+let hlDist = 0;
+
+/* vault bolts: 6 right, 3 top, 3 bottom = 12 */
+$('#vbolts').innerHTML =
+  [0, 1, 2, 3, 4, 5].map(i => `<div class="vbolt r" style="top:${12 + i * 15.2}%"><i></i><i></i></div>`).join('') +
+  [0, 1, 2].map(i => `<div class="vbolt v tp" style="left:${24 + i * 26}%"><i></i><i></i></div><div class="vbolt v bm" style="left:${24 + i * 26}%"><i></i><i></i></div>`).join('');
+
+function setCaps(list, idx) { list.forEach((c, i) => { c.classList.toggle('on', i === idx); c.classList.toggle('past', i < idx); }); }
+
+function layout() {
+  if (mobile()) { hl.style.height = 'auto'; hlTrack.style.transform = ''; }
+  else { hlDist = Math.max(0, hlTrack.scrollWidth - innerWidth); hl.style.height = (hlDist + innerHeight) + 'px'; }
+  const sc = mobile() ? Math.min(.5, innerWidth / 800) : Math.min(1, (innerHeight - 110) / 720);
+  vscale.style.setProperty('--vscale', sc.toFixed(3));
+  vscale.style.setProperty('--vx', mobile() ? innerWidth * .16 + 'px' : Math.min(330, innerWidth * .21) + 'px');
+}
+
+function onScroll() {
+  /* Defender */
+  const p = prog(scene), fs = parseFloat(getComputedStyle(ss).fontSize);
+  ss.style.setProperty('--handle', (-200 * io3(seg(p, .06, .26))).toFixed(1) + 'deg');
+  ss.style.setProperty('--open', (102 * io3(seg(p, .24, .5))).toFixed(1) + 'deg');
+  ss.style.setProperty('--glow', seg(p, .3, .55).toFixed(3));
+  ss.style.setProperty('--bolt', (fs * 3 * eo(seg(p, .56, .7))).toFixed(1) + 'px');
+  ss.style.setProperty('--ry', (-25 + 58 * io3(seg(p, .14, .55)) + 10 * io3(seg(p, .76, 1))).toFixed(2) + 'deg');
+  ss.style.setProperty('--rx', (-8 - 12 * io3(seg(p, .76, 1))).toFixed(2) + 'deg');
+  const base = mobile() ? Math.min(.6, innerWidth / 780) : innerHeight < 760 ? .85 : 1;
+  sScale.style.setProperty('--sc', (base * (1 + .14 * io3(seg(p, .76, 1)))).toFixed(3));
+  const ci = Math.min(3, Math.floor(p * 4));
+  setCaps(caps, ci); ticks.forEach((t, i) => t.classList.toggle('on', i === ci)); pop.classList.toggle('on', p > .8);
+
+  /* Highlights reel */
+  if (!mobile()) {
+    const h = prog(hl), x = -h * hlDist;
+    hlTrack.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    hlBig.style.setProperty('--bx', (innerWidth * .1 - h * hlDist * .35).toFixed(1) + 'px');
+    hlFill.style.setProperty('--hp', h.toFixed(3));
+    hlCnt.textContent = String(Math.min(8, 1 + Math.floor(h * 8.4))).padStart(2, '0') + ' / 08';
+    hcards.forEach(c => { const r = c.getBoundingClientRect(); const off = (r.left + r.width / 2 - innerWidth / 2) / innerWidth; $('img', c).style.setProperty('--px', (off * -40).toFixed(1) + 'px'); });
+  }
+
+  /* Vault */
+  const v = prog(vscene);
+  vrig.style.setProperty('--vry', (20 - 20 * io3(seg(v, 0, .22)) - 6 * io3(seg(v, .82, 1))).toFixed(2) + 'deg');
+  vrig.style.setProperty('--vrx', (-5 + 2 * io3(seg(v, .82, 1))).toFixed(2) + 'deg');
+  vrig.style.setProperty('--dial', (720 * io3(seg(v, .06, .3))).toFixed(1) + 'deg');
+  vrig.style.setProperty('--vopen', (108 * io3(seg(v, .28, .5))).toFixed(1) + 'deg');
+  vrig.style.setProperty('--vb', eo(seg(v, .52, .64)).toFixed(3));
+  vrig.style.setProperty('--gate', (100 * io3(seg(v, .7, .84))).toFixed(1) + 'deg');
+  vrig.style.setProperty('--rl', seg(v, .3, .6).toFixed(3));
+  vrig.style.setProperty('--push', (420 * io3(seg(v, .82, 1))).toFixed(1) + 'px');
+  setCaps(vcaps, v < .27 ? 0 : v < .5 ? 1 : v < .68 ? 2 : 3);
+
+  /* Showroom */
+  const r = showImg.getBoundingClientRect();
+  showImg.style.setProperty('--sp', io3(clamp(1 - (r.top - innerHeight * .15) / (innerHeight * .75))).toFixed(3));
+  const vr = vision.getBoundingClientRect();
+  dial2.style.setProperty('--vr', ((innerHeight - vr.top) * .08).toFixed(1) + 'deg');
+  wordsUpdate();
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+addEventListener('resize', () => { layout(); onScroll(); });
+addEventListener('load', () => { layout(); onScroll(); });
+
+/* card tilt */
+hcards.forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--ty', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg'); c.style.setProperty('--tx', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg'); });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
+});
+
+/* word reveal */
+const wEl = $('#words');
+wEl.innerHTML = wEl.textContent.trim().split(/\s+/).map(w => w.startsWith('*') ? `<span class="g">${w.slice(1)}</span>` : `<span>${w}</span>`).join(' ');
+const wSpans = $$('span', wEl);
+function wordsUpdate() {
+  const r = wEl.getBoundingClientRect();
+  const n = Math.round(clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .35)) * wSpans.length);
+  wSpans.forEach((s, i) => s.classList.toggle('lit', i < n));
+}
+layout(); onScroll();
+
+/* count up */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, t0 = performance.now();
+  const step = t => { const k = clamp((t - t0) / 1800); el.textContent = Math.round(to * (1 - Math.pow(2, -10 * k))).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(step); else el.textContent = to.toLocaleString('en-IN'); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* finish picker */
+const SERIES = [
+  { c: '#e6dfcf', sh: .25, sw: 'Cream-white', tier: 'TIER 01', name: 'Standard Series', desc: 'Cream-white finish with 6–10 mm plate. Dependable everyday protection for homes and offices.', w: '130–200', b: '3–5', p: '6–10' },
+  { c: '#6e4527', sh: .32, sw: 'Antique bronze', tier: 'TIER 02', name: 'Premium Series', desc: 'Antique bronze finish with 8–10 mm plate and double locking. Security that looks the part.', w: '200–360', b: '4–5', p: '8–10' },
+  { c: '#2b2b2f', sh: .1, sw: 'Matte charcoal', tier: 'TIER 03', name: 'Defender Series', desc: 'Matte charcoal black with 3-layer armour. Our strongest safe, for the highest-value protection.', w: '350–1450', b: '6–10', p: '10–12' }
+];
+const pickSafe = $('#pickSafe'), pBody = $('#pBody'), pTier = $('#pTier');
+$$('.sw').forEach(btn => btn.onclick = () => {
+  $$('.sw').forEach(x => x.classList.remove('on')); btn.classList.add('on');
+  const s = SERIES[+btn.dataset.i];
+  pickSafe.style.setProperty('--c', s.c); pickSafe.style.setProperty('--sheen', s.sh);
+  pickSafe.style.setProperty('--handle', (Math.random() > .5 ? 1 : -1) * 120 + 'deg');
+  $('#pSw').textContent = s.sw; pBody.classList.add('out'); pTier.classList.add('out');
+  setTimeout(() => { $('#pName').textContent = s.name; $('#pDesc').textContent = s.desc; $('#pW').textContent = s.w; $('#pB').textContent = s.b; $('#pP').textContent = s.p; pTier.textContent = s.tier; pBody.classList.remove('out'); pTier.classList.remove('out'); }, 320);
+});
+
+/* specs table */
+const COLORS = ['#d8cfb9', '#9a6a40', '#2b2b2f'];
+$('#wbars').innerHTML = ['Standard', 'Premium', 'Defender'].map((n, i) => `<div class="wbar"><label><span>${n}</span><b>—</b></label><div class="bar"><i style="background:${COLORS[i]}"></i></div></div>`).join('');
+function showSpec(k) {
+  const s = SPECS[k], [H, W, Dp] = s.e, tb = $('#sTable');
+  $('#sTitle').textContent = k.toUpperCase(); $('#sExt').textContent = `External size · H ${H} · W ${W} · D ${Dp} in`;
+  tb.classList.add('out');
+  setTimeout(() => { $('#sBody').innerHTML = Object.entries(s.r).map(([r, v]) => `<tr><td>${r}</td>${v.map(x => `<td class="${x === D ? 'na' : ''}">${x}</td>`).join('')}</tr>`).join(''); tb.classList.remove('out'); }, 250);
+  $$('#wbars .wbar').forEach((wb, i) => { const val = s.r.Weight[i]; wb.querySelector('b').textContent = val; wb.querySelector('i').style.width = (parseInt(val) / 1450 * 100) + '%'; });
+}
+showSpec('2 ft');
+
+/* =============== Electronic access: unlock =============== */
+const dxSafe = $('#dxSafe'), dxStage = $('#dxStage'), dxStatus = $('#dxStatus');
+const keysEl = $('#keys'), lcd = $('#lcd'), led = $('#led');
+const sLcd = $('.klcd', dxSafe), sLed = $('.kled', dxSafe), sKeys = $$('.kgrid i', dxSafe);
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '✱', '0', '#'];
+let code = '', busy = false, open = false, ac = null, autoClose = null;
+function tone(f, d, type = 'sine', v = .06, delay = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+KEYS.forEach((k, i) => { const b = document.createElement('button'); b.className = 'key' + (k === '✱' || k === '#' ? ' fn' : ''); b.textContent = k; b.dataset.k = k; b.dataset.i = i; b.onclick = () => press(k); keysEl.appendChild(b); });
+function show(txt, cls = '') {
+  lcd.textContent = txt; lcd.className = 'lcd' + (cls ? ' ' + cls : '');
+  sLcd.innerHTML = `<b>${txt}</b>`; sLcd.className = 'klcd' + (cls ? ' ' + cls : '');
+}
+function setLed(cls) { led.className = 'led' + (cls ? ' ' + cls : ''); sLed.className = 'kled' + (cls ? ' ' + cls : ''); }
+function render() { show(code ? '•'.repeat(code.length) + '_'.repeat(4 - code.length) : (open ? 'OPEN' : 'ENTER')); }
+function flash(k) {
+  const b = $(`.key[data-k="${k}"]`, keysEl); b.classList.add('pr'); setTimeout(() => b.classList.remove('pr'), 140);
+  const sk = sKeys[+b.dataset.i]; if (sk) { sk.classList.add('pr'); setTimeout(() => sk.classList.remove('pr'), 160); }
+}
+function press(k) {
+  if (busy) return; flash(k); tone(1900, .06, 'square', .025);
+  if (open) return;
+  if (k === '✱') { code = ''; render(); return; }
+  if (k === '#') { submit(); return; }
+  if (code.length < 4) { code += k; render(); }
+  if (code.length === 4) setTimeout(submit, 260);
+}
+function submit() {
+  if (busy || open) return; busy = true;
+  if (code === '1942') {
+    show('OPEN'); setLed('ok'); tone(1320, .12, 'sine', .08); tone(1760, .22, 'sine', .08, .12);
+    dxStatus.textContent = 'UNLOCKING';
+    setTimeout(() => { dxSafe.style.setProperty('--handle', '-90deg'); tone(180, .12, 'triangle', .1); }, 350);
+    setTimeout(() => { dxSafe.style.setProperty('--open', '104deg'); dxSafe.style.setProperty('--glow', '1'); dxSafe.style.setProperty('--ry', '24deg'); }, 1000);
+    setTimeout(() => { dxStage.classList.add('unlocked'); dxStatus.textContent = 'UNLOCKED'; busy = false; open = true; code = ''; autoClose = setTimeout(lock, 9000); }, 1900);
+  } else {
+    show('ERROR', 'err'); setLed('err'); tone(160, .35, 'sawtooth', .05);
+    setTimeout(() => { code = ''; setLed(''); busy = false; render(); }, 1400);
+  }
+}
+function lock() {
+  clearTimeout(autoClose); if (!open) return; busy = true;
+  dxStage.classList.remove('unlocked'); dxStatus.textContent = 'LOCKING';
+  dxSafe.style.setProperty('--open', '0deg'); dxSafe.style.setProperty('--glow', '0'); dxSafe.style.setProperty('--ry', '14deg');
+  setTimeout(() => { dxSafe.style.setProperty('--handle', '0deg'); tone(140, .15, 'triangle', .12); setLed(''); show('LOCKED'); dxStatus.textContent = 'LOCKED'; }, 1500);
+  setTimeout(() => { open = false; busy = false; render(); }, 2600);
+}
+$('#relock').onclick = lock;
+$('#showMe').onclick = () => { if (open || busy) return; code = ''; render(); [...'1942'].forEach((d, i) => setTimeout(() => press(d), 250 + i * 380)); };
+let dxVis = false;
+new IntersectionObserver(es => dxVis = es[0].isIntersecting, { threshold: .4 }).observe(dxStage);
+addEventListener('keydown', e => {
+  if (!dxVis) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Enter') press('#');
+  else if (e.key === 'Backspace' || e.key === 'Escape') press('✱');
+});
+
+/* compare hover */
+$$('.cmp .col').forEach(col => {
+  const s = $('.cmp-safe', col);
+  col.addEventListener('mouseenter', () => { s.style.setProperty('--open', '55deg'); s.style.setProperty('--glow', '1'); s.style.setProperty('--ry', '18deg'); });
+  col.addEventListener('mouseleave', () => { s.style.setProperty('--open', '0deg'); s.style.setProperty('--glow', '0'); s.style.setProperty('--ry', '-24deg'); });
+});
+
+/* lock chips */
+const chips = $$('#lockchips span'); let ch = 0;
+setInterval(() => { chips.forEach((c, i) => c.classList.toggle('hot', i === ch)); ch = (ch + 1) % chips.length; }, 1100);
+})();
+</script>
+</body>
+</html>
