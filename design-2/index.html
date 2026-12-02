@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baztyon Safe Lockers — Vault Engineering (Design 2)</title>
+<meta name="description" content="Baztyon safe lockers by Miller Locks, since 1942. Lifestyle safes, Standard, Premium and Defender heavy-duty series, strong room doors and digital lockers — explored in 3D.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0E10">
+<link rel="icon" href="../assets/design-2/img/logo-mark.png">
+<link rel="preload" href="../assets/design-2/fonts/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/design-2/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ============ STICKY LOCAL NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="Baztyon — top of page">
+    <picture><source srcset="../assets/design-2/img/logo-mark.webp" type="image/webp"><img src="../assets/design-2/img/logo-mark.png" alt="" width="34" height="38"></picture>
+    <span>BAZTYON</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#lifestyle">Lifestyle</a><a href="#tiers">Heavy-Duty</a><a href="#strongroom">Strong Room</a><a href="#digital">Digital</a><a href="#order">Made to Order</a><a href="#showroom">Showroom</a>
+  </nav>
+  <a class="nav-d1 mono" href="../">View design 1</a>
+  <a class="btn btn-gold nav-cta" href="https://wa.me/919744250501" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ============ 1 · HERO ============ -->
+<section class="hero" id="top">
+  <h1 class="hero-brand" aria-label="Baztyon"><span>BAZTYON</span></h1>
+  <aside class="hero-spec">
+    <p class="mono gold">FIG. 01 — DEFENDER · 6 FT</p>
+    <dl class="kv">
+      <div><dt>H</dt><dd>71 IN</dd></div><div><dt>W</dt><dd>35 IN</dd></div><div><dt>D</dt><dd>31 IN</dd></div>
+      <div><dt>WEIGHT</dt><dd>1450 KG</dd></div><div><dt>BOLTS</dt><dd>10 + 2-SIDE</dd></div><div><dt>PLATE</dt><dd>12 MM</dd></div>
+      <div><dt>BUILD</dt><dd>3 LAYER</dd></div><div><dt>LOCK</dt><dd>4 DOUBLE / 8 SS KEY</dd></div><div><dt>FINISH</dt><dd>MATTE CHARCOAL</dd></div>
+    </dl>
+    <figure class="section-aa"><figcaption class="mono">SECTION A–A · WALL BUILD-UP</figcaption>
+      <svg viewBox="0 0 260 92" role="img" aria-label="Wall section showing three layers: outer plate, armour layer and inner plate, 12 millimetre plate on the Defender 6 ft">
+        <rect x="10" y="14" width="58" height="62" class="l1"/><rect x="68" y="14" width="40" height="62" class="l2"/><rect x="108" y="14" width="40" height="62" class="l3"/>
+        <line x1="10" y1="86" x2="148" y2="86" class="dim"/><line x1="10" y1="82" x2="10" y2="90" class="dim"/><line x1="148" y1="82" x2="148" y2="90" class="dim"/>
+        <text x="158" y="28">OUTER PLATE</text><text x="158" y="48">ARMOUR LAYER</text><text x="158" y="68">INNER PLATE</text><text x="158" y="89" class="g">12 MM · 3 LAYER</text>
+      </svg></figure>
+  </aside>
+  <div class="hero-stage stage tk" id="stage-hero" data-label="FIG. 01">
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="198"/><circle cx="200" cy="200" r="184" class="r2"/><circle cx="200" cy="200" r="140" class="r3"/><g class="ticks"></g><path d="M193 2h14l-7 11z" class="tri"/></svg>
+    <picture class="fallback"><source srcset="../assets/design-2/img/defender-open.webp" type="image/webp"><img src="../assets/design-2/img/defender-open.jpg" alt="Baztyon Defender safe in matte charcoal with its door open" width="309" height="414"></picture>
+    <span class="mono corner tl">STAGE 01 / INTRO</span><span class="mono corner br" id="heroStatus">● LOCKED</span>
+  </div>
+  <aside class="hero-copy">
+    <p class="mono gold">A LEGACY SINCE 1942</p>
+    <h2 class="display">Secure your world.</h2>
+    <p class="lead">The new Baztyon range from Miller Locks — lifestyle safes, heavy-duty Standard, Premium and Defender series, strong room doors and digital lockers.</p>
+    <div class="btns"><a class="btn btn-gold" href="https://wa.me/919744250501" target="_blank" rel="noopener">Enquire on WhatsApp</a><a class="btn line" href="#explore">Explore in 3D</a></div>
+    <ul class="chips mono"><li>LIFESTYLE</li><li>STANDARD</li><li>PREMIUM</li><li>DEFENDER</li><li>STRONG ROOM</li><li>DIGITAL</li></ul>
+  </aside>
+  <div class="hero-stats">
+    <div class="stat"><b class="num" data-count="1942" data-plain>1942</b><span class="mono">Year established</span></div>
+    <div class="stat"><b class="num"><span data-count="80">80</span>+</b><span class="mono">Years of experience</span></div>
+    <div class="stat"><b class="num" data-count="6">6</b><span class="mono">Product lines</span></div>
+    <a class="stat scroll" href="#unlock"><span class="mono gold">SCROLL ↓</span><span class="mono">Unlock sequence</span></a>
+  </div>
+</section>
+
+<!-- ============ 2 · HERITAGE ============ -->
+<section class="sec heritage" id="heritage" aria-labelledby="her-h">
+  <div class="cell her-year tk"><span class="mono gold">EST.</span><b class="mega">1942</b><span class="mono">MILLER LOCKS</span></div>
+  <div class="cell her-text">
+    <p class="mono gold">02 — HERITAGE</p>
+    <h2 id="her-h" class="h2">A new range.<br>A legacy of security.</h2>
+    <p>Established in 1942, Miller Locks brings over 80 years of experience in providing safety lockers for businesses, hospitality, institutions and homes — a history of durable construction, reliable security and evolving protection needs.</p>
+    <p>Baztyon is the new product range carrying that commitment into a new chapter: Lifestyle Safes, Standard, Premium and Defender Series, and digital locking options.</p>
+  </div>
+  <div class="cell her-photo"><picture><source srcset="../assets/design-2/img/defender-open.webp" type="image/webp"><img src="../assets/design-2/img/defender-open.jpg" alt="Open Baztyon heavy-duty safe showing the thick door and bolts" width="309" height="414" loading="lazy" decoding="async"></picture><span class="mono cap">PHOTO — DEFENDER, DOOR OPEN</span></div>
+  <div class="cell her-mission"><p class="mono gold">MISSION</p><p class="quote">To offer durable, reliable locker solutions for homes, businesses, banks and institutions.</p></div>
+  <div class="cell her-vision"><p class="mono gold">VISION</p><p class="quote big">A safe locker in every home.</p></div>
+  <div class="cell her-nums"><div><b>80+</b><span class="mono">YEARS</span></div><div><b>6</b><span class="mono">LINES</span></div><div><b>0.5–7</b><span class="mono">FT RANGE</span></div></div>
+  <div class="values">
+    <div class="cell"><span class="mono gold">V.01</span><b>Strong construction</b></div>
+    <div class="cell"><span class="mono gold">V.02</span><b>Reliable security</b></div>
+    <div class="cell"><span class="mono gold">V.03</span><b>Long-lasting durability</b></div>
+    <div class="cell"><span class="mono gold">V.04</span><b>Modern protection design</b></div>
+  </div>
+</section>
+
+<!-- ============ 3 · UNLOCK SEQUENCE (pinned) ============ -->
+<section class="pinsec unlock" id="unlock" aria-labelledby="unl-h">
+  <div class="pin">
+    <header class="pin-head"><p class="mono gold">03 — UNLOCK SEQUENCE · DEFENDER 6 FT</p><h2 id="unl-h" class="h2">Built to stay shut.</h2></header>
+    <ol class="steps" id="steps">
+      <li><span class="mono">01</span><b>Turn the handle.</b><em>The three-spoke handle releases the bolt work.</em></li>
+      <li><span class="mono">02</span><b>Ten bolts withdraw.</b><em>One after another, back into the door.</em></li>
+      <li><span class="mono">03</span><b>The door swings clear.</b><em>On heavy external hinge barrels.</em></li>
+      <li><span class="mono">04</span><b>Inside: shelves and a drawer.</b><em>A locker drawer slides out under the shelf.</em></li>
+      <li><span class="mono">05</span><b>Close it.</b><em>The door settles back into the frame.</em></li>
+      <li><span class="mono">06</span><b>Bolts shoot home.</b><em>Ten on the edge, plus 2-side bolts on the 6 ft.</em></li>
+      <li><span class="mono">07</span><b>Locked.</b><em>Dial spun. Nothing moves.</em></li>
+    </ol>
+    <div class="stage tk" id="stage-unlock" data-label="FIG. 02">
+      <picture class="fallback"><source srcset="../assets/design-2/img/defender-safe.webp" type="image/webp"><img src="../assets/design-2/img/defender-safe.jpg" alt="Baztyon Defender series safe, matte charcoal" width="290" height="389" loading="lazy" decoding="async"></picture>
+      <span class="mono corner tl">STAGE 02 / SCROLL TO OPERATE</span>
+    </div>
+    <aside class="readout" aria-live="polite">
+      <div class="ro-status"><span class="mono">STATUS</span><b id="roStatus">LOCKED</b></div>
+      <div><span class="mono">HANDLE</span><b id="roHandle">0°</b></div>
+      <div><span class="mono">BOLTS OUT</span><b id="roBolts">10 / 10</b></div>
+      <div><span class="mono">DOOR</span><b id="roDoor">0°</b></div>
+      <div><span class="mono">INTERIOR LIGHT</span><b id="roLight">OFF</b></div>
+      <div><span class="mono">DRAWER</span><b id="roDrawer">IN</b></div>
+      <div class="ro-bar"><span class="mono">SEQUENCE</span><i><u id="roBar"></u></i></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 4 · EXPLODED VIEW (pinned) ============ -->
+<section class="pinsec explode" id="exploded" aria-labelledby="exp-h">
+  <div class="pin">
+    <header class="pin-head"><p class="mono gold">04 — EXPLODED VIEW · EVERY PART, EVERY JOIN</p><h2 id="exp-h" class="h2">Three layers between them and what matters.</h2></header>
+    <div class="stage tk" id="stage-explode" data-label="FIG. 03">
+      <picture class="fallback"><source srcset="../assets/design-2/img/premium-safe.webp" type="image/webp"><img src="../assets/design-2/img/premium-safe.jpg" alt="Baztyon Premium safe with shelves and drawer inside" width="202" height="229" loading="lazy" decoding="async"></picture>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="labels" id="labels"></div>
+      <span class="mono corner tl" id="expState">ASSEMBLED</span>
+    </div>
+    <ul class="partlist mono" id="partlist">
+      <li data-p="outer">Outer plate</li><li data-p="armour">3-layer armour</li><li data-p="inner">Inner plate</li><li data-p="door">Door</li>
+      <li data-p="bolts">Shooting bolts × 10</li><li data-p="hinge">Hinge barrels</li><li data-p="dial">Dial</li><li data-p="handle">Handle</li><li data-p="shelf">Shelves</li><li data-p="drawer">Drawer</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5 · THREE PROTECTION TIERS ============ -->
+<section class="sec tiers" id="tiers" aria-labelledby="tier-h">
+  <header class="cell sec-head"><p class="mono gold">05 — HEAVY-DUTY SERIES · 2 FT – 6 FT</p><h2 id="tier-h" class="h2">Three tiers. Pick your armour.</h2></header>
+  <article class="tier" data-series="std">
+    <picture><source srcset="../assets/design-2/img/standard-safe.webp" type="image/webp"><img src="../assets/design-2/img/standard-safe.jpg" alt="Baztyon Standard series safe in cream-white" width="336" height="449" loading="lazy" decoding="async"></picture>
+    <div class="tier-body"><p class="mono gold">TIER 01</p><h3>Standard Series</h3><p class="sw"><i style="background:var(--std)"></i>Cream-white finish · 6–10 mm plate</p>
+      <dl class="kv3"><div><dt>WEIGHT</dt><dd>130–200<small>KG</small></dd></div><div><dt>BOLTS</dt><dd>3–5</dd></div><div><dt>PLATE</dt><dd>6–10<small>MM</small></dd></div></dl>
+      <button class="btn line js-series" data-series="std">View Standard in 3D</button></div>
+  </article>
+  <article class="tier" data-series="pre">
+    <picture><source srcset="../assets/design-2/img/premium-safe.webp" type="image/webp"><img src="../assets/design-2/img/premium-safe.jpg" alt="Baztyon Premium series safe in antique bronze, door open" width="202" height="229" loading="lazy" decoding="async"></picture>
+    <div class="tier-body"><p class="mono gold">TIER 02</p><h3>Premium Series</h3><p class="sw"><i style="background:var(--pre)"></i>Antique bronze finish · 8–10 mm plate</p>
+      <dl class="kv3"><div><dt>WEIGHT</dt><dd>200–360<small>KG</small></dd></div><div><dt>BOLTS</dt><dd>4–5</dd></div><div><dt>PLATE</dt><dd>8–10<small>MM</small></dd></div></dl>
+      <button class="btn line js-series" data-series="pre">View Premium in 3D</button></div>
+  </article>
+  <article class="tier" data-series="def">
+    <picture><source srcset="../assets/design-2/img/defender-safe.webp" type="image/webp"><img src="../assets/design-2/img/defender-safe.jpg" alt="Baztyon Defender series safe in matte charcoal" width="290" height="389" loading="lazy" decoding="async"></picture>
+    <div class="tier-body"><p class="mono gold">TIER 03</p><h3>Defender Series</h3><p class="sw"><i style="background:var(--def)"></i>Matte charcoal · 3-layer armour · 10–12 mm</p>
+      <dl class="kv3"><div><dt>WEIGHT</dt><dd>350–1450<small>KG</small></dd></div><div><dt>BOLTS</dt><dd>6–10</dd></div><div><dt>PLATE</dt><dd>10–12<small>MM</small></dd></div></dl>
+      <button class="btn line js-series" data-series="def">View Defender in 3D</button></div>
+  </article>
+</section>
+
+<!-- ============ 6 · SPEC EXPLORER ============ -->
+<section class="sec explore" id="explore" aria-labelledby="exl-h">
+  <div class="stage tk" id="stage-explore" data-label="FIG. 04">
+    <picture class="fallback"><source srcset="../assets/design-2/img/range-banner.webp" type="image/webp"><img src="../assets/design-2/img/range-banner.jpg" alt="Baztyon safe lockers range, sizes 0.5 ft to 7 ft" width="1482" height="1061" loading="lazy" decoding="async"></picture>
+    <div class="dimlabels" id="dimlabels"><span class="mono" id="dimH">H 71 IN</span><span class="mono" id="dimW">W 35 IN</span><span class="mono" id="dimD">D 31 IN</span></div>
+    <span class="mono corner tl">STAGE 04 / DRAG TO ROTATE</span><span class="mono corner br" id="expLabel">DEFENDER · 6 FT</span>
+  </div>
+  <div class="ex-panel">
+    <header class="cell"><p class="mono gold">06 — SPEC EXPLORER</p><h2 id="exl-h" class="h2">Ten bolts. One promise.</h2></header>
+    <div class="cell ctl"><span class="mono">SERIES</span>
+      <div class="seg" id="segSeries" role="radiogroup" aria-label="Series">
+        <button role="radio" data-s="std"><i style="background:var(--std)"></i>Standard</button><button role="radio" data-s="pre"><i style="background:var(--pre)"></i>Premium</button><button role="radio" data-s="def" class="on" aria-checked="true"><i style="background:var(--def)"></i>Defender</button>
+      </div></div>
+    <div class="cell ctl"><span class="mono">SIZE</span><div class="seg sizes" id="segSize" role="radiogroup" aria-label="Size"></div></div>
+    <div class="ex-read">
+      <div class="cell"><span class="mono">WEIGHT</span><b><span id="rdW">1450</span><small>KG</small></b></div>
+      <div class="cell"><span class="mono">BOLTS</span><b id="rdB">10</b></div>
+      <div class="cell"><span class="mono">PLATE</span><b id="rdP">12<small>MM</small></b></div>
+      <div class="cell"><span class="mono">H × W × D (IN)</span><b id="rdD">71×35×31</b></div>
+    </div>
+    <div class="cell tbl-wrap"><table class="spec" id="specTable"><thead><tr><th>Spec</th><th data-c="std">Standard</th><th data-c="pre">Premium</th><th data-c="def">Defender</th></tr></thead><tbody></tbody></table>
+      <p class="note mono">A dash (—) means the detail was not stated.</p></div>
+  </div>
+</section>
+
+<!-- ============ 7 · LIFESTYLE ============ -->
+<section class="sec lifestyle" id="lifestyle" aria-labelledby="life-h">
+  <header class="cell sec-head"><p class="mono gold">07 — LIFESTYLE SAFES · HOME · VILLA · HOTEL · RESORT</p><h2 id="life-h" class="h2">Security, sized for home.</h2><p>Premium security for homes, villas, hotels and resorts.</p></header>
+  <div class="cell tbl-wrap life-tbl"><table class="spec">
+    <thead><tr><th>Model</th><th>H</th><th>W</th><th>D</th><th>Weight</th><th>Bolts</th></tr></thead>
+    <tbody>
+      <tr><td>Safe Lockers for Home – Single Lock Iron Key</td><td>8</td><td>10</td><td>8</td><td>20 kg</td><td>2</td></tr>
+      <tr><td>Safe Lockers for Home – Double Lock SS Key</td><td>10</td><td>15</td><td>11</td><td>25 kg</td><td>2</td></tr>
+      <tr><td>Standard – Single Lock</td><td>12</td><td>16</td><td>10</td><td>—</td><td>2</td></tr>
+      <tr><td>Safe Lockers for Home – Double Lock SS Key</td><td>12</td><td>18</td><td>14</td><td>—</td><td>3</td></tr>
+      <tr><td>Standard – Single Lock</td><td>19</td><td>14</td><td>12</td><td>—</td><td>2</td></tr>
+    </tbody></table><p class="note mono">Dimensions in inches. Bolts = shooting bolts. A dash (—) means the detail was not stated.</p></div>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/lifestyle-angled.webp" type="image/webp"><img src="../assets/design-2/img/lifestyle-angled.jpg" alt="Lifestyle safe, angled view" width="216" height="162" loading="lazy" decoding="async"></picture><figcaption class="mono">ANGLED VIEW</figcaption></figure>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/lifestyle-front.webp" type="image/webp"><img src="../assets/design-2/img/lifestyle-front.jpg" alt="Lifestyle safe, front view with key and knob" width="217" height="162" loading="lazy" decoding="async"></picture><figcaption class="mono">FRONT VIEW</figcaption></figure>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/lifestyle-open.webp" type="image/webp"><img src="../assets/design-2/img/lifestyle-open.jpg" alt="Lifestyle safe with door open" width="217" height="162" loading="lazy" decoding="async"></picture><figcaption class="mono">OPEN VIEW</figcaption></figure>
+  <div class="cell compact"><p class="mono gold">THREE COMPACT SIZES · DRAWN TO SCALE · H × W × D IN</p><svg id="compactSvg" viewBox="0 0 900 232" role="img" aria-label="Three compact lifestyle safes drawn to scale: 9 by 12 by 9, 10 by 13 by 11 and 12 by 15 by 12 inches"></svg></div>
+</section>
+
+<!-- ============ 8 · STRONG ROOM ============ -->
+<section class="sec strong" id="strongroom" aria-labelledby="sr-h">
+  <header class="cell sec-head"><p class="mono gold">08 — INSTITUTIONAL SECURITY · STRONG ROOM VAULT DOOR</p><h2 id="sr-h" class="h2">Seven feet. Twelve bolts. Three locks.</h2></header>
+  <figure class="cell sr-photo"><picture><source srcset="../assets/design-2/img/strong-room-door.webp" type="image/webp"><img src="../assets/design-2/img/strong-room-door.jpg" alt="Baztyon 7 ft strong room vault door at the factory" width="326" height="436" loading="lazy" decoding="async"></picture><figcaption class="mono">PHOTO — 7 FT DOOR, FACTORY</figcaption></figure>
+  <div class="cell sr-draw tk"><svg viewBox="0 0 400 420" role="img" aria-label="Technical drawing of the strong room door: 7 feet high, 48 inches wide, 12 shooting bolts">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9A24B"/></marker></defs>
+    <rect x="90" y="40" width="190" height="330" class="d-frame"/><rect x="104" y="54" width="162" height="302" class="d-door"/>
+    <g class="d-bolts"></g>
+    <circle cx="225" cy="205" r="20" class="d-dial"/><circle cx="185" cy="195" r="6" class="d-key"/><circle cx="185" cy="217" r="6" class="d-key"/>
+    <line x1="60" y1="40" x2="60" y2="370" class="d-dim" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="48" y="208" class="d-t" transform="rotate(-90 48 208)">7 FT</text>
+    <line x1="90" y1="395" x2="280" y2="395" class="d-dim" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="185" y="412" class="d-t" text-anchor="middle">48 IN</text>
+    <line x1="300" y1="54" x2="300" y2="110" class="d-ld"/><text x="304" y="50" class="d-t s">12 BOLTS</text>
+    <text x="304" y="200" class="d-t s">TRIPLE</text><text x="304" y="212" class="d-t s">LOCK</text><line x1="247" y1="205" x2="300" y2="205" class="d-ld"/>
+  </svg></div>
+  <dl class="sr-grid">
+    <div class="cell"><dt class="mono">HEIGHT</dt><dd>7 feet</dd></div><div class="cell"><dt class="mono">WIDTH</dt><dd>48 inch</dd></div>
+    <div class="cell"><dt class="mono">CHANNEL DEPTH</dt><dd>10 inch</dd></div><div class="cell"><dt class="mono">SHOOTING BOLTS</dt><dd>12 heavy-duty</dd></div>
+    <div class="cell"><dt class="mono">DOOR THICKNESS</dt><dd>12 mm</dd></div><div class="cell"><dt class="mono">LOCKING</dt><dd>Triple lock</dd></div>
+    <div class="cell"><dt class="mono">KEY LENGTH</dt><dd>7 inch</dd></div><div class="cell"><dt class="mono">KEYS / GRILL GATE</dt><dd>12 SS keys with grill gate</dd></div>
+    <div class="cell wide"><dt class="mono gold">NOT INCLUDED</dt><dd class="small">Loading, unloading, transport, GST and name board are not included.</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 9 · DIGITAL ============ -->
+<section class="sec digital" id="digital" aria-labelledby="dg-h">
+  <header class="cell sec-head"><p class="mono gold">09 — ELECTRONIC ACCESS · DIGITAL LOCKERS &amp; LOCK UPGRADES</p><h2 id="dg-h" class="h2">The code is the key.</h2><p>Electronic keypad safes in compact, bronze and full-height models.</p></header>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/digital-locker-full.webp" type="image/webp"><img src="../assets/design-2/img/digital-locker-full.jpg" alt="Full-height digital locker with keypad and handle" width="147" height="258" loading="lazy" decoding="async"></picture><figcaption><span class="mono gold">D.01</span><b>Full-height digital locker</b></figcaption></figure>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/digital-locker-bronze.webp" type="image/webp"><img src="../assets/design-2/img/digital-locker-bronze.jpg" alt="Bronze digital safe with keypad lock" width="193" height="258" loading="lazy" decoding="async"></picture><figcaption><span class="mono gold">D.02</span><b>Bronze digital safe</b></figcaption></figure>
+  <figure class="cell ph"><picture><source srcset="../assets/design-2/img/digital-locker-compact.webp" type="image/webp"><img src="../assets/design-2/img/digital-locker-compact.jpg" alt="Compact digital safe with keypad and override key" width="235" height="175" loading="lazy" decoding="async"></picture><figcaption><span class="mono gold">D.03</span><b>Compact digital safe</b></figcaption></figure>
+  <div class="cell upg"><p class="mono gold">LOCK UPGRADE OPTIONS · ACROSS HEAVY-DUTY MODELS</p>
+    <div class="upg-row"><div class="keypad" aria-hidden="true"><span class="lcd mono">****</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>Digital number lock</b><span class="mono">Electronic keypad entry</span></div></div>
+    <div class="upg-row"><svg class="mdial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="18" class="in"/><g class="dt"></g></svg><div><b>Manual number lock</b><span class="mono">Mechanical combination dial</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 10 · MADE TO ORDER ============ -->
+<section class="sec order" id="order" aria-labelledby="mo-h">
+  <header class="cell sec-head"><p class="mono gold">10 — MADE TO ORDER</p><h2 id="mo-h" class="h2">Built to your space.</h2><p>Custom dimensions, finishes and locking configurations built to your exact specifications.</p></header>
+  <div class="cell mo"><span class="mono gold">01 · DIMENSIONS</span><b>Any H × W × D</b><p>Sized to your space — from compact home safes to 6 ft heavy-duty safes and the 7 ft strong room door.</p>
+    <svg viewBox="0 0 160 110" class="iso" aria-hidden="true"><path d="M30 40L80 18L135 34L85 58Z M30 40V88L85 106V58 M135 34V82L85 106"/><path d="M18 42V90 M28 98L83 115" class="dash"/></svg></div>
+  <div class="cell mo"><span class="mono gold">02 · FINISHES</span><b>Three signature finishes</b>
+    <div class="swatches"><div><i style="background:var(--std)"></i><span class="mono">Cream-white<br>Standard</span></div><div><i style="background:var(--pre)"></i><span class="mono">Antique bronze<br>Premium</span></div><div><i style="background:var(--def)"></i><span class="mono">Matte charcoal<br>Defender</span></div></div></div>
+  <div class="cell mo"><span class="mono gold">03 · LOCKING</span><b>Locking configurations</b>
+    <ul class="tags mono"><li>Iron key</li><li>SS key</li><li>Double lock</li><li>Triple lock</li><li>Digital number lock</li><li>Manual number lock</li></ul></div>
+  <form class="cell builder" id="builder" aria-label="Build your safe">
+    <p class="mono gold">BUILD YOUR SAFE → GET A QUOTE ON WHATSAPP</p>
+    <fieldset><legend class="mono">SIZE</legend><div class="opts" id="bSize"></div></fieldset>
+    <fieldset><legend class="mono">FINISH</legend><div class="opts" id="bFinish"></div></fieldset>
+    <fieldset><legend class="mono">LOCK</legend><div class="opts" id="bLock"></div></fieldset>
+    <div class="summary"><p class="mono" id="bSummary">—</p><a class="btn btn-gold" id="bSend" href="https://wa.me/919744250501" target="_blank" rel="noopener">Send on WhatsApp →</a></div>
+  </form>
+</section>
+
+<!-- ============ 11 · SHOWROOM & CONTACT ============ -->
+<section class="sec showroom" id="showroom" aria-labelledby="sh-h">
+  <figure class="cell sh-photo"><picture><source srcset="../assets/design-2/img/showroom.webp" type="image/webp"><img src="../assets/design-2/img/showroom.jpg" alt="Baztyon Safe &amp; Secure Solutions showroom front" width="1345" height="754" loading="lazy" decoding="async"></picture></figure>
+  <div class="cell sh-main"><p class="mono gold">11 — SHOWROOM &amp; CONTACT</p><h2 id="sh-h" class="h2">See it. Feel the weight.</h2>
+    <p class="mono">MAIN WHATSAPP &amp; SALES DESK</p><a class="phone" href="https://wa.me/919744250501" target="_blank" rel="noopener">+91 9744 250 501</a>
+    <div class="btns"><a class="btn btn-gold" href="https://wa.me/919744250501" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="tel:+919744250501">Call</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Chengana+Pandikkad+Road+Bypass+Manjeri" target="_blank" rel="noopener">Directions</a></div></div>
+  <div class="cell sh-a"><p class="mono">OTHER CONTACTS</p><a class="ph2" href="tel:+919744250504">+91 9744 250 504</a><a class="ph2" href="tel:+919744250502">+91 9744 250 502</a></div>
+  <div class="cell sh-b"><p class="mono">SHOWROOM ADDRESS</p><p class="addr">Chengana – Pandikkad Road Bypass, Manjeri</p></div>
+  <div class="cell sh-c"><p class="mono">PRICING</p><p>Pricing is provided in a separate price list — ask our sales desk.</p></div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <p class="foot-line">A safe locker in <em>every home.</em></p>
+  <div class="foot-grid">
+    <div class="cell"><picture><source srcset="../assets/design-2/img/logo-gold.webp" type="image/webp"><img src="../assets/design-2/img/logo-gold.png" alt="Baztyon logo" width="660" height="360" class="flogo" loading="lazy" decoding="async"></picture></div>
+    <div class="cell"><p class="mono gold">RANGE</p><a href="#lifestyle">Lifestyle Safes</a><a href="#tiers">Standard · Premium · Defender</a><a href="#strongroom">Strong Room Door</a><a href="#digital">Digital Lockers</a></div>
+    <div class="cell"><p class="mono gold">EXPLORE</p><a href="#unlock">Unlock sequence</a><a href="#exploded">Exploded view</a><a href="#explore">Spec explorer</a><a href="#order">Build your safe</a></div>
+    <div class="cell"><p class="mono gold">CONTACT</p><a href="https://wa.me/919744250501" target="_blank" rel="noopener">+91 9744 250 501</a><span>Chengana – Pandikkad Road Bypass, Manjeri</span><a class="mono d1" href="../">← View design 1</a></div>
+  </div>
+  <p class="foot-fine mono">© 2026 Baztyon · Miller Locks, since 1942 · Specifications as listed in the Baztyon product catalogue. No unstated certification, fire-rating, warranty, material grade or test standard is implied. Website design preview.</p>
+</footer>
+
+<script src="../assets/vendor/gsap/gsap.min.js"></script>
+<script src="../assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
